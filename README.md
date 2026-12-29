@@ -1,4 +1,4 @@
-# Limiting minimax excess loss per dimension under inverted dropout for averaging calibrated independent Haar-stack linear networks of fixed depth and exponential width
+# The cost of averaging jointly matched networks
 
 A Lean 4 formalization. All 8 statements in `Challenge.lean` are proved, without extra hypotheses.
 
@@ -63,8 +63,9 @@ Generated and checked by AI systems. No human mathematician has yet refereed the
 * **Three pairs.** If all pairs among three networks used nearly their full budget, two of the networks
   would be nearly uncorrelated, and their midpoint would have a larger loss.
 
-No external result is assumed. The rounding step is a weighted form of the small-codegree method for
-hypergraph matchings, with Pippenger and Spencer (1989) as background, and is proved here in full.
+No external result is assumed. The rounding step is a random greedy argument for weighted
+edges, proved here in full. The edge coloring result of Pippenger and Spencer (1989) motivates the use
+of small codegrees, and no result of that paper is used in the proof.
 
 ## Files
 
@@ -107,7 +108,7 @@ Juan Pablo Traverso Gianini has formalized [Pippenger–Spencer edge coloring](h
 
 ## Prior Work and Antecedents
 
-- **Nicholas Pippenger and Joel Spencer**, *"Asymptotic Behavior of the Chromatic Index for Hypergraphs"* (`https://doi.org/10.1016/0097-3165(89)90074-5`) — Fixed-uniformity, almost regular hypergraphs with maximum codegree negligible compared with maximum degree have chromatic index asymptotic to maximum degree. This is background on small codegrees. Our rounding lemma controls weighted edge marginals in complete multipartite hypergraphs by a direct argument and uses no edge coloring theorem.
+- **Nicholas Pippenger and Joel Spencer**, *"Asymptotic Behavior of the Chromatic Index for Hypergraphs"* (`https://doi.org/10.1016/0097-3165(89)90074-5`) — Fixed-uniformity, almost regular hypergraphs with maximum codegree negligible compared with maximum degree have chromatic index asymptotic to maximum degree. This result motivates the use of small codegrees here. Our rounding lemma controls weighted edge marginals in complete multipartite hypergraphs by a direct argument and uses no edge coloring theorem. The paper was compared by its abstract alone.
 - **Akira Ito, Masanori Yamada, and Atsutoshi Kumagai**, *"Linear Mode Connectivity between Multiple Models modulo Permutation Symmetries"* (`https://proceedings.mlr.press/v267/ito25a.html`) — Relabels several models so that their convex combinations have small average loss over the simplex. The worst case over the simplex, which simplex_matching_limit determines for a random linear model, is not treated.
 - **Ekansh Sharma, Devin Kwok, Tom Denton, Daniel M. Roy, David Rolnick, and Gintare Karolina Dziugaite**, *"Simultaneous linear connectivity of neural networks modulo permutation"* (`https://arxiv.org/abs/2404.06498`) — Separates pairwise connectivity from connectivity with one permutation per network that works for all networks at once, with experiments on three networks. The gap for k >= 3 in joint_matching_event shows a difference between the two for a random linear model.
 - **Damien Ferbach, Baptiste Goujaud, Gauthier Gidel, and Aymeric Dieuleveut**, *"Proving Linear Mode Connectivity of Neural Networks via Optimal Transport"* (`https://arxiv.org/abs/2310.19103`) — Upper bounds for the barrier of two networks whose rows are independent. Here the rows come from Haar-random orthogonal matrices, and the exact limit is proved for any fixed number of networks.
@@ -144,4 +145,4 @@ The search log in `sources/litsearch.md` lists the paper on simultaneous linear 
 * In Sanity a zero rate budget forces rate zero only at positive weight. In Shape a supporting tangent is guaranteed at positive rates outside the open interval between the contacts, including the contacts themselves.
 * In Vertex the moment calculation for the relabeled stacks uses both XᵀX = cI and unit row norms.
 
-Note: `READER_CHECKSUMS.json` maps each shipped file whose bytes differ from the audited source file to the copy supplied here: `reader_sha256` is the digest of the shipped file in this repository, and `source_sha256` is the digest of the source file before reader-copy edits. A Lean file whose comments changed after the audit, with its Lean code unchanged, also carries its digest at the audit.
+Note: `READER_CHECKSUMS.json` maps each shipped file whose bytes differ from the audited source file to the copy supplied here: `reader_sha256` is the digest of the shipped file in this repository, and `source_sha256` is the digest of the source file before reader-copy edits. A Lean file whose comments changed after an earlier audit, with its Lean code unchanged, also carries its digest at that audit. `per_file_sha256` in `receipt.json` lists only Lean files, as shipped; for the other files named in `READER_CHECKSUMS.json`, that list is the source.

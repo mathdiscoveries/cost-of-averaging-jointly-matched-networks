@@ -8,7 +8,8 @@ The written spectral argument follows the partial-product comparison in Tyler B.
 *The exponent at which Schatten-norm steepest descent on deep linear networks attains its speed limit*,
 and proves the needed finite-dimensional case of [Horn’s inequality](https://doi.org/10.1073/pnas.36.7.374)
 directly. Lean uses Gram–Schmidt orthogonalization.
-[Pippenger–Spencer](https://doi.org/10.1016/0097-3165(89)90074-5) motivates the small-codegree method.
+The edge coloring result of [Pippenger–Spencer](https://doi.org/10.1016/0097-3165(89)90074-5) motivates
+the use of small codegrees in the rounding step, which is proved here by a direct argument.
 See the [README](README.md#prior-work-and-antecedents) for the model averaging, dropout and covering
 antecedents and the [source list](formalization.yaml).
 

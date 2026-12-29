@@ -5,7 +5,7 @@
       "orcid": "0000-0001-6221-9014"
     }
   ],
-  "title": "Limiting minimax excess loss per dimension under inverted dropout for averaging calibrated independent Haar-stack linear networks of fixed depth and exponential width",
+  "title": "The cost of averaging jointly matched networks",
   "description": "Fix integers k,L>=2 and a,rho>0. Each of k linear networks has L hidden layers, each stacking c=ceil(exp(rho d)) Haar orthogonal d by d blocks. All kLc draws are independent. For relabeled stacks H_j the weights are H_1, H_j H_(j-1)^T/c for 2<=j<=L, and g H_L^T/c with g=(c/(c+a))^L. Let R be expected squared Frobenius error from the identity under independent inverted dropout of variance a. For ordinary or signed permutations, fix the first network's labels in every layer. Minimize over shared labelings the maximum of (R-d(1-g))/d over convex weight averages. The minimum tends in probability to C_{k,L}(rho) as d tends to infinity. This limit increases strictly with k. For each sufficiently large d, with probability at least 1-exp(-d^3), the error is at most K sqrt(log d/d) and, for k>=3, every such shared labeling incurs a fixed positive gap above the two-network limit at some midpoint among the first three networks. Lean 4 proves these statements without extra hypotheses. The theorem says nothing about trained or nonlinear networks. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/cost-of-averaging-jointly-matched-networks",
   "upload_type": "software",
   "access_right": "open",

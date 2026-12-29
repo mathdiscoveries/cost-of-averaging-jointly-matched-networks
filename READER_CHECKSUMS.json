@@ -1,30 +1,22 @@
 {
   "schema": "reader-checksums-v1",
-  "note": "Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`. `dossier_sha256`, when present, is the digest that the audit recorded for a Lean file whose comments changed afterwards with its code unchanged; `dossier_code_sha256` and `dossier_doc_slots` record its Lean code as `per_file_code_signatures` in `receipt.json` does.",
+  "note": "Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`. `dossier_sha256`, when present, is the digest that an earlier audit recorded for a Lean file whose comments changed afterwards with its code unchanged; `dossier_code_sha256` and `dossier_doc_slots` record its Lean code as `per_file_code_signatures` in `receipt.json` does. The two digests of such a file belong to two stages. Audited: `dossier_sha256` is the digest at an earlier audit, before the comments were edited. Shipped: `reader_sha256` is the digest in the commit that holds this list, and `per_file_sha256` in `receipt.json`, which was issued again after those edits, gives the same one for each file it lists. The signature of the Lean code, `dossier_code_sha256`, is the same at both stages. `per_file_sha256` in `receipt.json` lists only Lean files; for the other files named here, this list is the source.",
   "files": [
     {
-      "path": ".zenodo.json",
-      "source_sha256": "96f0e9662251b42d385cd9c31d8a2bfeea087d28964d8327a87641bef9e7220b",
-      "source_lines": 115,
-      "reader_sha256": "11c38fd0fa4164e1b6d0435dcdab5af7ad37d099663d8d00448d6e172b4ff3d0",
-      "reader_lines": 120,
-      "summary": "reader prose normalized"
-    },
-    {
       "path": "CITATION.cff",
-      "source_sha256": "fad26405f599e3d77a395859488a3179d6871fbd2b21587589155189f6012c1e",
+      "source_sha256": "e3dceb642bcc43ee06ad46b2e1787f1191e6ba26d78f32282ce6fe0f5582c0cf",
       "source_lines": 10,
-      "reader_sha256": "1dea3b5954bd8a922ff8c399e127c179b9c596a7892ecb907271f2f5af838b4c",
+      "reader_sha256": "635c330f9ce7d38470b582d78df71ac4df964d46f67f037df2e7d52a7c987c2e",
       "reader_lines": 11,
-      "summary": "standalone reader metadata export; reader prose normalized"
+      "summary": "standalone reader metadata export"
     },
     {
       "path": "README.md",
-      "source_sha256": "839a0ce5c4d60630780bd63b345803fd99f872463db5e8879753ecef94ca79f5",
-      "source_lines": 145,
-      "reader_sha256": "f38dca6880b6f28669a2962efd247943451b9f6be68877e34da9b80bdf37bdc3",
-      "reader_lines": 147,
-      "summary": "reader prose normalized; reader checksum note added"
+      "source_sha256": "d4b230e062f133f1183c10cb812c5722a8fafcd343db06c3f22c2c8beb7fe851",
+      "source_lines": 146,
+      "reader_sha256": "c9b5d9489408acc857666fb4fd8aac2b6361fcd1839c0df7b55a507d262714a9",
+      "reader_lines": 148,
+      "summary": "reader checksum note added"
     },
     {
       "path": "SharpLossBarrierAveragingAnyFixedNumberJointly/GaussRadial.lean",
@@ -855,7 +847,7 @@
     },
     {
       "path": "SharpLossBarrierAveragingAnyFixedNumberJointly/receipt.json",
-      "source_sha256": "2757b2793784e1d1c9432bc597601b0398c0996d412554ba548533a9895be61e",
+      "source_sha256": "65fe3238b05a3833d433eeab138b80015d1ea57adca8ceaad4cc062a82364869",
       "source_lines": 7386,
       "reader_sha256": "1080adbcc790334b1accb994bedf555c709daccccd7ef2c7e352aa04e3a1091a",
       "reader_lines": 6850,
@@ -863,11 +855,11 @@
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "3496ea95fc069ed07cdc57fde50c1966cf329318c076b7fa176a1990cc71e231",
+      "source_sha256": "2b95fb2f7a1d85d5abfcd0159329fb02c2b34485c4d68afefc79fc5413c42b4f",
       "source_lines": 342,
-      "reader_sha256": "0ffcad0e53defe785deee4239c2272bb1e01c1cdcb48b1589af59026c24c59bf",
+      "reader_sha256": "be9a7ff6bd816b6e06619dfc10bfb2e08d64cdf09c9d175c48f60933be341083",
       "reader_lines": 342,
-      "summary": "standalone reader metadata export; reader prose normalized"
+      "summary": "standalone reader metadata export"
     },
     {
       "path": "sources/proof.md",
