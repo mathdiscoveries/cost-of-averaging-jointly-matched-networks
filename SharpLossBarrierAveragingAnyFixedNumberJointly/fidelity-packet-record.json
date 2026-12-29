@@ -1,0 +1,254 @@
+{
+  "inputs_sha256": {
+    "Challenge.lean": "b201c95db352cf6b9ab860f962d4bd3614a368639b86dc0795a47d2f48ba5bc9",
+    "lake-manifest.json": "c704c3d2dbb6dfdd79777a599f2662ffd2110b5a3594369d6982272379eb0351",
+    "lakefile.toml": "44e64a25d9705542a670261fe1ee305c76b6bbb3323cc58c784751a66b50faa0",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "kind": "fidelity-packet-record",
+  "open_problems": [],
+  "packet_file_sha256": "9084612accd7de5f3437b1d0a59803f0b93405b2af6bb4f211879da3b32a18a1",
+  "rec": {
+    "footguns": [
+      {
+        "declaration": "SharpLossBarrierAveragingAnyFixedNumberJointly.Weights.mk",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "SharpLossBarrierAveragingAnyFixedNumberJointly.Weights.mk.inj",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "SharpLossBarrierAveragingAnyFixedNumberJointly.Weights.mk.injEq",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "SharpLossBarrierAveragingAnyFixedNumberJointly.Weights.rec",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "SharpLossBarrierAveragingAnyFixedNumberJointly.averageWeights",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "SharpLossBarrierAveragingAnyFixedNumberJointly.envelope",
+        "details": [
+          "InfSet.sInf"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SharpLossBarrierAveragingAnyFixedNumberJointly.envelope_shape",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SharpLossBarrierAveragingAnyFixedNumberJointly.excess",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SharpLossBarrierAveragingAnyFixedNumberJointly.firstMidpoints",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SharpLossBarrierAveragingAnyFixedNumberJointly.frameWeights",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real",
+          "Inv.inv",
+          "Inv.inv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SharpLossBarrierAveragingAnyFixedNumberJointly.frameWeights",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "SharpLossBarrierAveragingAnyFixedNumberJointly.gramRegion",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SharpLossBarrierAveragingAnyFixedNumberJointly.gramRegion",
+        "details": [
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SharpLossBarrierAveragingAnyFixedNumberJointly.joint_matching_event",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SharpLossBarrierAveragingAnyFixedNumberJointly.joint_matching_event",
+        "details": [
+          "Real.log",
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SharpLossBarrierAveragingAnyFixedNumberJointly.maskLaw",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SharpLossBarrierAveragingAnyFixedNumberJointly.maskedMap",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "SharpLossBarrierAveragingAnyFixedNumberJointly.matchedGrams",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SharpLossBarrierAveragingAnyFixedNumberJointly.minimaxExcess",
+        "details": [
+          "InfSet.sInf",
+          "SupSet.sSup"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SharpLossBarrierAveragingAnyFixedNumberJointly.minimax_attained",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SharpLossBarrierAveragingAnyFixedNumberJointly.outputScale",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SharpLossBarrierAveragingAnyFixedNumberJointly.rate",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SharpLossBarrierAveragingAnyFixedNumberJointly.rate",
+        "details": [
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SharpLossBarrierAveragingAnyFixedNumberJointly.rateInv",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SharpLossBarrierAveragingAnyFixedNumberJointly.rate_bijective",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SharpLossBarrierAveragingAnyFixedNumberJointly.risk",
+        "details": [
+          "MeasureTheory.integral"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "SharpLossBarrierAveragingAnyFixedNumberJointly.two_model_limit",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "SharpLossBarrierAveragingAnyFixedNumberJointly.two_model_limit",
+        "details": [
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      }
+    ],
+    "nonvacuity": {
+      "SharpLossBarrierAveragingAnyFixedNumberJointly.envelope_shape": "∃ (k : ℕ) (L : ℕ) (_ : 2 ≤ k) (_ : 2 ≤ L), True",
+      "SharpLossBarrierAveragingAnyFixedNumberJointly.isCompact_univ_orthogonalGroup": "∃ (d : ℕ), True",
+      "SharpLossBarrierAveragingAnyFixedNumberJointly.joint_matching_event": "∃ (k : ℕ) (L : ℕ) (_ : 2 ≤ k) (_ : 2 ≤ L) (a : ℝ) (ρ : ℝ) (_ : 0 < a) (_ : 0 < ρ), True",
+      "SharpLossBarrierAveragingAnyFixedNumberJointly.minimax_attained": "∃ (k : ℕ) (L : ℕ) (c : ℕ) (d : ℕ) (_ : 2 ≤ L) (a : ℝ) (_ : 0 < a), True",
+      "SharpLossBarrierAveragingAnyFixedNumberJointly.rate_bijective": "∃ (k : ℕ) (_ : 2 ≤ k), True",
+      "SharpLossBarrierAveragingAnyFixedNumberJointly.simplex_matching_limit": "∃ (k : ℕ) (L : ℕ) (_ : 2 ≤ k) (_ : 2 ≤ L) (a : ℝ) (ρ : ℝ) (_ : 0 < a) (_ : 0 < ρ), True",
+      "SharpLossBarrierAveragingAnyFixedNumberJointly.two_model_limit": "∃ (L : ℕ) (_ : 2 ≤ L) (a : ℝ) (ρ : ℝ) (_ : 0 < a) (_ : 0 < ρ), True",
+      "SharpLossBarrierAveragingAnyFixedNumberJointly.vertex_networks": "∃ (k : ℕ) (L : ℕ) (c : ℕ) (d : ℕ) (_ : 2 ≤ L) (a : ℝ) (_ : 0 < a) (_ : 1 ≤ c) (F : Fin k × Fin L × Fin c → ↥(Matrix.orthogonalGroup (Fin d) ℝ)) (cls : SharpLossBarrierAveragingAnyFixedNumberJointly.LabelClass) (P : Fin k → Fin L → Matrix (Fin c × Fin d) (Fin c × Fin d) ℝ) (_ : SharpLossBarrierAveragingAnyFixedNumberJointly.IsLabeling cls P) (i : Fin k), True"
+    },
+    "spec_module": "Challenge",
+    "statement_sha256": {
+      "SharpLossBarrierAveragingAnyFixedNumberJointly.envelope_shape": "f1d83850bea245d7e60c0cd94a1a880a98ebb701d1216bbdab051e76c548686d",
+      "SharpLossBarrierAveragingAnyFixedNumberJointly.isCompact_univ_orthogonalGroup": "3e20656a4afc751c07d7770b5890c7f7200c109bd1a0d7edf243c854509f1d10",
+      "SharpLossBarrierAveragingAnyFixedNumberJointly.joint_matching_event": "c0451e507ae3d9f2d0fcc17aea062d36f8c12dc7c47a452d2dd14422feb72656",
+      "SharpLossBarrierAveragingAnyFixedNumberJointly.minimax_attained": "2a7b84b6b7e22b80e0749bc99bc1dbe94b9e8205ed85b3580506b189ff5c3e21",
+      "SharpLossBarrierAveragingAnyFixedNumberJointly.rate_bijective": "28eb02bbb3c84c85cdab5643711e8fcb4a8bd4a6596d7751f180bb9f708b2e95",
+      "SharpLossBarrierAveragingAnyFixedNumberJointly.simplex_matching_limit": "39bc5f67ac9addd68935017f8aa8cc09c7e0b90de3aa9f9934d7c9ec2cc5e970",
+      "SharpLossBarrierAveragingAnyFixedNumberJointly.two_model_limit": "a3f4673d94e8851d8e6503ec0c83f08cfc8a87eed2da2877d318f0a6148b13b9",
+      "SharpLossBarrierAveragingAnyFixedNumberJointly.vertex_networks": "2086abf6c340003549ab264cfec0c05a595ecddd94878d493a72331e240e20d8"
+    },
+    "status": "PASS"
+  },
+  "spec_file": "Challenge.lean",
+  "status": "PASS",
+  "target": "SharpLossBarrierAveragingAnyFixedNumberJointly"
+}

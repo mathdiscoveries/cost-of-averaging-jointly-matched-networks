@@ -1,0 +1,1615 @@
+'SharpLossBarrierAveragingAnyFixedNumberJointly.isCompact_univ_orthogonalGroup' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.simplex_matching_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.joint_matching_event' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.two_model_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.rate_bijective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.envelope_shape' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.vertex_networks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.minimax_attained' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.slack_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.mul_slack_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.eventually_log_ge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.eventually_slack_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.slack_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.eventually_pow_le_exp_slack' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.eventually_pow_le_exp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.exp_le_blockCount' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.blockCount_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.one_le_blockCount' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.eventually_pow_le_blockCount' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.eventually_net_mul_exp_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.labelMatrices_finite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.labelings_finite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.isLabeling_const_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.continuous_maskedMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.continuous_risk' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.continuous_excess' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.isCompact_probVectors' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.isCompact_pairPoints' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.firstMidpoints_finite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.firstMidpoints_subset_pairPoints' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.firstMidpoints_nonempty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.uniform_probVector_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.exists_isMinOn_labeling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.batchBlock_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.batchPerm_batchUnit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.batchPerm_of_notMem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.batchLists_norm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.relabeledFrames_permMatrix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.abs_frame_mul_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.abs_batchGram_sub_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.measure_average_deviation_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.measure_batch_deviation_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.exists_batch_matchings' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.image_rateInv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.inv_models_lt_rateInv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.continuousAt_rateInv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.continuousOn_rateInv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.continuousOn_cost' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.hasDerivAt_rateInv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.hasDerivAt_cost' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.speed_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.speed_eq_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.hasDerivAt_logSpeed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.speed_lt_of_turn_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.speed_lt_of_turn_neg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.exists_speed_gt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.exists_speed_lt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.cost_deriv_strictMonoOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.exists_incDecInc_cost' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.det_equiMatrix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.posDef_diagGram' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.rate_corr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.log_group_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.gramChain_diagGram' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.meanMap_diagGram' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.corrChain_props' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.pow_le_mean_corrChain' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.exists_diagonal_gram' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.envelope_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.envelope_le_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.envelope_le_cost' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.le_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.le_envelope_of_line' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.envelope_eq_cost_of_line' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.envelope_zero_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.neg_speed_nonpos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.exists_two_rates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.two_mix_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.envelope_strictAntiOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.envelope_strictMonoOn_models' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.envelope_le_mean' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.sum_two_values' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.exists_rates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.parity_weights' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.diagonal_violates_prefix_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.measurable_toSphere' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.charFunDual_map_mulVec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.map_mulVec_congr' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.map_curry_stdNormal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.memLp_coord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.memLp_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.integral_coord_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.integral_linear_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.haar_total_mass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.lintegral_haar_mul_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.measurable_haar_entry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.exists_orthogonal_row' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.map_vecMul_normalLaw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.ae_sq_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.lintegral_normalLaw_eq_haar' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.toSphere_mul_unit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.orthogonal_row_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.haar_row_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.sphere_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.sphereLaw_neg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.measurable_radius' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.map_radius_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.lintegral_pi_normalLaw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.integrable_and_integral_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.integral_abs_mul_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.abs_linear_toSphere_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.withDensity_sphereTilt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.integral_mul_sphereTilt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.abs_moment_sub_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.exists_scale_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.exists_tilt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.inv_quadratic_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.ofReal_exp_integral_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.score_mul_radii' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.integrable_radius_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.integral_radius_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.score_le_integral_radii' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.lintegral_exp_score_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.fourthMoment_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.integrable_normalLaw_coord_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.integrable_sq_mul_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.integral_sq_mul_sq_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.radius_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.radius_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.integrable_radius_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.integral_radius_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.integrable_radius' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.integrable_radius_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.integral_radius_four_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.integral_radius_ge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.integral_radius_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.integral_one_sub_radius_sq_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.toSphere_mul_sphere' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.ae_radius_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.lintegral_normalLaw_polar' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.lintegral_normalLaw_linear_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.lintegral_radius_mul_linear' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.lintegral_sphereLaw_linear_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.lintegral_toSphere_sub_sq_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.sum_mul_mul_eq_dotProduct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.mulVec_dotProduct_mulVec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.measurable_flatScore' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.stdNormal_eq_withDensity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.exists_symm_sqrt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.withDensity_flatScore_sqrt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.lintegral_exp_quadratic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.score_curry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.measurable_score' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.tiltLaw_eq_map' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.isProbabilityMeasure_tiltLaw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.posDef_subGram' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.map_restrict_tiltLaw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.map_block_tiltLaw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.integral_tiltLaw_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.keepBlock_quadratic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.quadratic_le_card' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.neg_log_le_of_half_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.posDef_and_log_det' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.lintegral_exp_mul_score_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.tiltLaw_score_tail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.measurable_toSpheres' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.measurableSet_scoreEvent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.measurable_cut' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.measurable_sphereTilt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.lintegral_mul_sphereTilt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.lintegral_toSpheres' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.tiltLaw_subGram_card_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.lintegral_marginal_sphereTilt_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.lintegral_sphereTilt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.tiltLaw_compl_scoreEvent_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.inner_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.permGram_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.inner_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.sharedBound_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.eventually_batchSize' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.eventually_overlap_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.eventually_rounding_error' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.eventually_entry_union_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.exists_real_tilt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.shrink_target' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.one_div_le_slack' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.overlap_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.realize_of_averages' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.abs_coord_mul_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.abs_matchMat_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.abs_weightMat_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.sum_le_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.sum_matching_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.exists_matching_law' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.ae_sphereLists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.ae_tuple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.measurable_weightMat' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.integrable_weight_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.integral_weightMat' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.abs_integral_trimmed_sub_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.integral_deficit_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.opNorm_le_of_block_forms' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.measurable_pick' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.map_pick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.glue_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.measurable_glue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.map_two_entries' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.map_pick_pair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.map_restrict_tuple' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.lintegral_pair_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.card_agree_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.sum_agree_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.card_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.integrable_of_lintegral_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.overlap_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.sum_shared_one_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.sum_shared_two_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.measurable_edgeWeight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.measurable_trimmed_edgeWeight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.integrable_weight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.edgeWeight_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.integrable_edgeWeight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.integral_edgeWeight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.integral_edgeWeight_mul_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.sum_integral_shared_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.integral_trim_loss_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.sum_mul_degree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.sum_mul_codegree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.one_sub_prod_le_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.degFactor_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.codFactor_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.listTrim_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.listTrim_le_deg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.listTrim_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.degree_trimmed_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.codegree_trimmed_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.sum_sub_trimmed_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.log_det_le_trace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.log_det_le_tangent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.posDef_shrink' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.log_det_shrink' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.abs_inv_apply_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.abs_trace_inv_mul_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.neg_log_det_le_of_test' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.permMatrix_mem_labelMatrices' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.isLabeling_layers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.layerGram_layers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.exists_good_event' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.gramDist_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.sum_sq_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.abs_excess_sub_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.envelope_le_meanLoss' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.le_minimaxExcess' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.minimaxExcess_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.abs_minimax_sub_envelope_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.isProbabilityMeasure_maskLaw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.integrable_maskLaw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.integral_maskLaw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.ae_maskLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.integrable_of_ae_mem_finite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.ae_layerLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.integrable_layerLaw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.integrable_masks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.integral_mask_entry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.integral_mask_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.integral_mask_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.integral_mask_sum_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.exists_net' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.opNorm_le_of_entries' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.exists_perm_extend' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.exists_perm_law' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.sum_permVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.exists_rounding' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.sum_le_card_mul_of_cover' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.momentConst_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.excess_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.RoundInput.one_sub_quiet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.RoundInput.second_moment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.RoundInput.mean_excess' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.RoundInput.nextDegree_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.RoundInput.trimmed_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.RoundInput.trimmed_le_vertex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.RoundInput.trimmed_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.RoundInput.trimmed_degree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.RoundInput.trimmed_loss' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.RoundInput.mean_trimmed_loss' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.RoundInput.mean_accept' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.edgeVec_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.accepted_add_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.RoundInput.mean_accepted' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.cover_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.exists_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.bern_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.sum_prod_mul_prod_compl' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.sum_bern' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.sum_bern_disjoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.sum_bern_mem_disjoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.one_sub_sum_le_prod' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.prod_prod_le_prod_biUnion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.mem_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.mem_touch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.sum_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.RoundInput.factor_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.RoundInput.factor_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.RoundInput.rate_mul_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.RoundInput.quiet_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.RoundInput.quiet_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.RoundInput.le_quiet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.RoundInput.le_quiet_star' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.RoundInput.le_quiet_touch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.RoundInput.quiet_anti' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.RoundInput.nextWeight_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.RoundInput.mean_nextWeight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.RoundInput.nextWeight_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.RoundInput.pair_moment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.sum_sq_mulVec_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.opNorm_le_of_sum_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.frobSq_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.frobSq_mul_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.opNorm_sq_le_frobSq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.frobSq_le_card_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.frobSq_sub_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.blockColumn_isometry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.opNorm_blockColumn_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.opNorm_transpose' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.opNorm_scaleGram_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.opNorm_scaleGram_sub_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.opNorm_gramChain_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.opNorm_gramChain_sub_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.opNorm_meanMap_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.meanLoss_sub_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.abs_apply_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.measure_high_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.eventually_high_count_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.outer_error_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.outer_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.boolSign_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.measure_family_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.mem_anchored' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.card_anchored' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.measure_hasPacking_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.card_le_of_not_hasPacking' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.exists_signed_map' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.score_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.sum_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.neg_log_det_le_of_not_hasPacking' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.subGram_add_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.opNorm_le_models' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.opNorm_sub_one_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.exists_gramRegion_near' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.frobSq_eq_trace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.frobSq_transpose' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.trace_mul_nonneg_of_posDef' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.inv_sub_one_posSemidef' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.schur_posDef' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.frobSq_le_log_det' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.pair_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.frobSq_corr_mul_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.partial_corr_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.inner_apply_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.frobSq_le_split' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.far_corr_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.det_submatrix_of_range' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.pairRows_injective' depends on axioms: [propext]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.tripleRows_injective' depends on axioms: [propext]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.region_cost_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.submatrix_pairRows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.submatrix_tripleRows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.region_partial_corr_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.meanLoss_midpoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.pair_cost_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.far_block_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.pair_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.gramChain_restrict' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.meanLoss_restrict' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.sqrt_frobSq_add_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.sqrt_frobSq_smul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.chainPart_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.chainPart_error' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.midpoint_loss_ge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.two_le_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.inv_models_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.inv_models_lt_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.one_le_mul_of_inv_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.hasDerivAt_rate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.continuousOn_rate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.rate_strictMonoOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.rate_inv_models' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.inv_models_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.rate_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.exists_le_rate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.rateInv_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.rate_rateInv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.rateInv_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.rateInv_strictMonoOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.rateInv_zero_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.rate_convexOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.rateMax_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.rateMax_convex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.rate_exp_convex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.log_growth_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.rate_eq_split' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.rate_strictMono_models' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.pow_rateInv_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.cost_mem_Icc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.cost_strictAntiOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.cost_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.cost_lt_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.cost_lt_of_lt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.rate_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.rateInv_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.layerGram_posSemidef' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.layerGram_unitBlocks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.layerGram_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.stackFrames_mul_blockColumn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.stackFrames_mul_transpose' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.hiddenMap_averageWeights' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.maskedMap_averageWeights' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.frobSq_mul_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.frobSq_mul_le_of_gram' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.integral_frobSq_step_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.integral_chain_apply_gram' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.integral_frobSq_chain_sub_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.loss_difference_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.abs_excess_sub_meanLoss_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.mem_gramRegion_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.isCompact_gramRegion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.pi_map_curry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.measurable_signedRow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.map_signedRow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.iIndepFun_signedRow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.map_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.iIndepFun_rows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.map_rows_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.exists_le_mean' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.exists_selection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.exists_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.lt_of_slope_gt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.lt_of_slope_lt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.tangent_le_of_strictMonoOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.deriv_nonpos_of_min_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.deriv_nonneg_of_min_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.IncDecInc.exists_bitangent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.IncDecInc.bitangent_pieces' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.IncDecInc.bitangent_lt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.IncDecInc.bitangent_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.IncDecInc.not_bitangent_of_lt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.IncDecInc.bitangent_unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.IncDecInc.tangent_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.sub_gramSchmidt_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.inner_gramSchmidt_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.norm_gramSchmidt_map' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.linearIndependent_gramChain' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.exists_gramChain_factors' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.inner_toEuclideanLin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.frobSq_eq_sum_basis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.exists_singular_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.exists_eigenSplit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.EigenSplit.inner_apply_self' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.EigenSplit.sum_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.inner_blockEmbed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.sum_norm_blockPart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.norm_blockEmbed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.inner_apply_blockEmbed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.leading_eigen_cost' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.sum_convex_rayleigh_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.sum_convex_pairing_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.blockColumn_transpose_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.scaleGram_uniform' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.rate_eq_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.layer_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.exists_rates_le_meanLoss' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.meanLoss_uniform_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.leading_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.leading_lt_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.sum_log_rest_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.sum_weights_le_leading' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.mul_sub_one_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.one_sub_pow_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.tangent_le_inv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.tangent_le_pow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.turn_anti_models' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.turn_succ_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.turn_anti_depth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.linear_le_turn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.turn_two_six_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.turn_three_four_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.turn_four_three_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.turn_eleven_two_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.turn_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.exists_turn_neg_aux' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.exists_turn_neg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.inv_combo_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.turn_convexOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.turn_continuousOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.turn_pos_of_near' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.exists_turn_signs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.labelMatrices_row' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.labelMatrices_transpose_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.one_mem_labelMatrices' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.frame_transpose_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.frame_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.relabeledFrames_transpose_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.relabeledFrames_row' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.hiddenMap_frameWeights' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.maskedMap_frameWeights' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.chain_step_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.chain_step_mean' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.frobSq_mul_of_isometry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.integral_frobSq_step' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.integral_masks_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.integral_chain_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.integral_frobSq_chain' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.chain_ones' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.frobSq_smul_sub_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.frobSq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.averageWeights_single' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.Sanity.haarOrthogonal_univ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.Sanity.haarOrthogonal_map_mul_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.Sanity.haarOrthogonal_ne_dirac' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.Sanity.haarStackLaw_univ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.Sanity.haarStackLaw_block' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.Sanity.haarStackLaw_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.Sanity.blockCount_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.Sanity.blockCount_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.Sanity.blockCount_not_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.Sanity.labelClass_cases' does not depend on any axioms
+'SharpLossBarrierAveragingAnyFixedNumberJointly.Sanity.labelClass_ne' does not depend on any axioms
+'SharpLossBarrierAveragingAnyFixedNumberJointly.Sanity.swap_mem_ordinary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.Sanity.neg_one_mem_signed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.Sanity.neg_one_not_mem_ordinary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.Sanity.two_not_mem_signed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.Sanity.isLabeling_swap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.Sanity.isLabeling_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.Sanity.not_isLabeling_first' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.Sanity.frame_signBlocks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.Sanity.frame_signBlocks_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.Sanity.relabeledFrames_swapUnits' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.Sanity.relabeledFrames_swapUnits_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.Sanity.weights_determined' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.Sanity.weights_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.Sanity.outputScale_value' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.Sanity.outputScale_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.Sanity.frameWeights_value' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.Sanity.frameWeights_last_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.Sanity.averageWeights_value' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.Sanity.averageWeights_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.Sanity.hiddenMap_value' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.Sanity.hiddenMap_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.Sanity.maskedMap_value' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.Sanity.maskedMap_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.Sanity.frobSq_value' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.Sanity.frobSq_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.Sanity.maskLaw_moments' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.Sanity.maskLaw_ne_dirac' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.Sanity.risk_value' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.Sanity.risk_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.Sanity.excess_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.Sanity.excess_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.Sanity.uniform_mem_probVectors' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.Sanity.not_mem_probVectors' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.Sanity.minimaxExcess_one_model' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.Sanity.minimaxExcess_zero_point' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.Sanity.minimaxExcess_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.Sanity.mem_pairPoints' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.Sanity.uniform_not_mem_pairPoints' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.Sanity.mem_firstMidpoints' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.Sanity.not_mem_firstMidpoints' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.Sanity.rate_left_end' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.Sanity.rate_three_quarters' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.Sanity.rate_three_quarters_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.Sanity.rateInv_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.Sanity.rateInv_three_quarters' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.Sanity.rateInv_zero_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.Sanity.cost_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.Sanity.cost_zero_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.Sanity.envelope_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.Sanity.envelope_zero_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.Sanity.thresholdDepth_values' depends on axioms: [propext, Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.Sanity.thresholdDepth_ne' does not depend on any axioms
+'SharpLossBarrierAveragingAnyFixedNumberJointly.Sanity.mem_matchedGrams' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.Sanity.zero_not_mem_matchedGrams' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.Sanity.one_mem_gramRegion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.Sanity.correlated_not_mem_gramRegion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.Sanity.gramDist_self' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.Sanity.gramDist_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.Sanity.isCompact_univ_orthogonalGroup_nonvacuous' does not depend on any axioms
+'SharpLossBarrierAveragingAnyFixedNumberJointly.Sanity.simplex_matching_limit_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.Sanity.joint_matching_event_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.Sanity.joint_matching_event_inner' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.Sanity.two_model_limit_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.Sanity.rate_bijective_nonvacuous' does not depend on any axioms
+'SharpLossBarrierAveragingAnyFixedNumberJointly.Sanity.envelope_shape_nonvacuous' does not depend on any axioms
+'SharpLossBarrierAveragingAnyFixedNumberJointly.Sanity.envelope_shape_inner' does not depend on any axioms
+'SharpLossBarrierAveragingAnyFixedNumberJointly.Sanity.vertex_networks_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.Sanity.minimax_attained_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SharpLossBarrierAveragingAnyFixedNumberJointly.Sanity.minimax_attained_inner' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

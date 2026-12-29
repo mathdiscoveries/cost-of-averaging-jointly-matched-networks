@@ -1,0 +1,342 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Limiting minimax excess loss per dimension under inverted dropout for averaging calibrated independent Haar-stack linear networks of fixed depth and exponential width"
+  description: "Fix integers k,L>=2 and a,rho>0. Each of k linear networks has L hidden layers, each stacking c=ceil(exp(rho d)) Haar orthogonal d by d blocks. All kLc draws are independent. For relabeled stacks H_j the weights are H_1, H_j H_(j-1)^T/c for 2<=j<=L, and g H_L^T/c with g=(c/(c+a))^L. Let R be expected squared Frobenius error from the identity under independent inverted dropout of variance a. For ordinary or signed permutations, fix the first network's labels in every layer. Minimize over shared labelings the maximum of (R-d(1-g))/d over convex weight averages. The minimum tends in probability to C_{k,L}(rho) as d tends to infinity. This limit increases strictly with k. For each sufficiently large d, with probability at least 1-exp(-d^3), the error is at most K sqrt(log d/d) and, for k>=3, every such shared labeling incurs a fixed positive gap above the two-network limit at some midpoint among the first three networks. Lean 4 proves these statements without extra hypotheses. The theorem says nothing about trained or nonlinear networks. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/cost-of-averaging-jointly-matched-networks"
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["cs.LG", "math.PR", "math.CO"]
+  msc2020: ["68T07", "60B20", "05C70"]
+
+sources:
+  - title: "Limiting minimax excess loss per dimension under inverted dropout for averaging calibrated independent Haar-stack linear networks of fixed depth and exponential width"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://doi.org/10.5281/zenodo.25734243"
+    type: paper
+    location: "https://doi.org/10.5281/zenodo.25734243"
+    relationship: formalizes
+    author_endorsement: participated
+    note: "Companion paper and archive page. The compared theorems are the limit, simultaneous estimates, two-network formula, shape, rate bijection, vertex risk, attainment and compactness results. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/cost-of-averaging-jointly-matched-networks."
+  - title: "Asymptotic Behavior of the Chromatic Index for Hypergraphs"
+    authors:
+      - "Nicholas Pippenger"
+      - "Joel Spencer"
+    id: "https://doi.org/10.1016/0097-3165(89)90074-5"
+    type: paper
+    location: "Abstract"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Fixed-uniformity, almost regular hypergraphs with maximum codegree negligible compared with maximum degree have chromatic index asymptotic to maximum degree. This is background on small codegrees. Our rounding lemma controls weighted edge marginals in complete multipartite hypergraphs by a direct argument and uses no edge coloring theorem."
+  - title: "Linear Mode Connectivity between Multiple Models modulo Permutation Symmetries"
+    authors:
+      - "Akira Ito"
+      - "Masanori Yamada"
+      - "Atsutoshi Kumagai"
+    id: "https://proceedings.mlr.press/v267/ito25a.html"
+    type: paper
+    location: "Theorems D.1 and D.2"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Relabels several models so that their convex combinations have small average loss over the simplex. The worst case over the simplex, which simplex_matching_limit determines for a random linear model, is not treated."
+  - title: "Simultaneous linear connectivity of neural networks modulo permutation"
+    authors:
+      - "Ekansh Sharma"
+      - "Devin Kwok"
+      - "Tom Denton"
+      - "Daniel M. Roy"
+      - "David Rolnick"
+      - "Gintare Karolina Dziugaite"
+    id: "https://arxiv.org/abs/2404.06498"
+    type: paper
+    location: "Full text, including the abstract"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Separates pairwise connectivity from connectivity with one permutation per network that works for all networks at once, with experiments on three networks. The gap for k >= 3 in joint_matching_event shows a difference between the two for a random linear model."
+  - title: "Proving Linear Mode Connectivity of Neural Networks via Optimal Transport"
+    authors:
+      - "Damien Ferbach"
+      - "Baptiste Goujaud"
+      - "Gauthier Gidel"
+      - "Aymeric Dieuleveut"
+    id: "https://arxiv.org/abs/2310.19103"
+    type: paper
+    location: "Theorems 5.2 and 5.3"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Upper bounds for the barrier of two networks whose rows are independent. Here the rows come from Haar-random orthogonal matrices, and the exact limit is proved for any fixed number of networks."
+  - title: "Git Re-Basin: Merging Models modulo Permutation Symmetries"
+    authors:
+      - "Samuel K. Ainsworth"
+      - "Jonathan Hayase"
+      - "Siddhartha Srinivasa"
+    id: "https://arxiv.org/abs/2209.04836"
+    type: paper
+    location: "Section 3 and Appendix A.10"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Algorithms that match the units of two or more trained models. No limiting loss is stated."
+  - title: "$C^2M^3$: Cycle-Consistent Multi-Model Merging"
+    authors:
+      - "Donato Crisostomi"
+      - "Marco Fumero"
+      - "Daniele Baieri"
+      - "Florian Bernard"
+      - "Emanuele Rodolà"
+    id: "https://arxiv.org/abs/2405.17897"
+    type: paper
+    location: "Full text, including the abstract"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "An algorithm that aligns several models with cycle-consistent permutations. The labelings here, with one permutation per model and layer, have this consistency."
+  - title: "The Role of Permutation Invariance in Linear Mode Connectivity of Neural Networks"
+    authors:
+      - "Rahim Entezari"
+      - "Hanie Sedghi"
+      - "Olga Saukh"
+      - "Behnam Neyshabur"
+    id: "https://arxiv.org/abs/2110.06296"
+    type: paper
+    location: "Theorem 3.1"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Treats two randomly initialized ReLU networks with one hidden layer, and conjectures that at sufficient width any two solutions in a set of high SGD probability have an approximately zero barrier after a suitable permutation."
+  - title: "Analyzing the Role of Permutation Invariance in Linear Mode Connectivity"
+    authors:
+      - "Keyao Zhan"
+      - "Puheng Li"
+      - "Lei Wu"
+    id: "https://arxiv.org/abs/2503.06001"
+    type: paper
+    location: "Full text, including the abstract"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Studies the barrier of two-layer ReLU networks in a teacher-student setting."
+  - title: "Analysis of Linear Mode Connectivity via Permutation-Based Weight Matching: With Insights into Other Permutation Search Methods"
+    authors:
+      - "Akira Ito"
+      - "Masanori Yamada"
+      - "Atsutoshi Kumagai"
+    id: "https://arxiv.org/abs/2402.04051"
+    type: paper
+    location: "Full text, including the abstract"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Studies relabelings that minimize the distance between the parameters of two models."
+  - title: "On the Implicit Bias of Dropout"
+    authors:
+      - "Poorya Mianjy"
+      - "Raman Arora"
+      - "Rene Vidal"
+    id: "https://arxiv.org/abs/1806.09777"
+    type: paper
+    location: "Full text, including the abstract"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Dropout in a single linear network with one hidden layer."
+  - title: "On Dropout and Nuclear Norm Regularization"
+    authors:
+      - "Poorya Mianjy"
+      - "Raman Arora"
+    id: "https://arxiv.org/abs/1905.11887"
+    type: paper
+    location: "Theorems 2.6 and 2.7"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "The regularizer that dropout induces in a single deep linear network. Averages of several networks are not treated."
+  - title: "The Multivariate Covering Lemma and its Converse"
+    authors:
+      - "Parham Noorzad"
+      - "Michelle Effros"
+      - "Michael Langberg"
+    id: "https://arxiv.org/abs/1508.03349"
+    type: paper
+    location: "Theorem 1"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Rates at which one jointly typical tuple can be chosen from several codebooks. Its conditions are on every subset of the codebooks, as in gramRegion. Part 3 of joint_matching_event matches all rows at once."
+  - title: "Sharp Bounds for Mutual Covering"
+    authors:
+      - "Jingbo Liu"
+      - "Mohammad Hossein Yassaee"
+      - "Sergio Verdú"
+    id: "https://doi.org/10.1109/TIT.2019.2919720"
+    type: paper
+    location: "Full text, including the abstract"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Bounds for finding one good pair among independent candidates. Preprint arXiv:1901.00179."
+  - title: "Pseudorandom hypergraph matchings"
+    authors:
+      - "Stefan Ehard"
+      - "Stefan Glock"
+      - "Felix Joos"
+    id: "https://doi.org/10.1017/S0963548320000280"
+    type: paper
+    location: "Abstract"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Almost perfect matchings with pseudorandom edge counts in nearly regular hypergraphs with small codegrees. The rounding step here is a weighted statement for complete k-partite hypergraphs."
+  - title: "Optimizing Mode Connectivity via Neuron Alignment"
+    authors:
+      - "N. Joseph Tatro"
+      - "Pin-Yu Chen"
+      - "Payel Das"
+      - "Igor Melnyk"
+      - "Prasanna Sattigeri"
+      - "Rongjie Lai"
+    id: "arXiv:2009.02439"
+    type: paper
+    location: "https://arxiv.org/abs/2009.02439"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "Wasserstein Barycenter-based Model Fusion and Linear Mode Connectivity of Neural Networks"
+    authors:
+      - "Aditya Kumar Akash"
+      - "Sixu Li"
+      - "Nicolás García Trillos"
+    id: "arXiv:2210.06671"
+    type: paper
+    location: "https://arxiv.org/abs/2210.06671"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "Going Beyond Linear Mode Connectivity: The Layerwise Linear Feature Connectivity"
+    authors:
+      - "Zhanpeng Zhou"
+      - "Yongyi Yang"
+      - "Xiaojiang Yang"
+      - "Junchi Yan"
+      - "Wei Hu"
+    id: "arXiv:2307.08286"
+    type: paper
+    location: "https://arxiv.org/abs/2307.08286"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "Understanding Mode Connectivity via Parameter Space Symmetry"
+    authors:
+      - "Bo Zhao"
+      - "Nima Dehmamy"
+      - "Robin Walters"
+      - "Rose Yu"
+    id: "arXiv:2505.23681"
+    type: paper
+    location: "https://arxiv.org/abs/2505.23681"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "Do We Really Need Permutations? Impact of Model Width on Linear Mode Connectivity"
+    authors:
+      - "Akira Ito"
+      - "Masanori Yamada"
+      - "Daiki Chijiwa"
+      - "Atsutoshi Kumagai"
+    id: "arXiv:2510.08023"
+    type: paper
+    location: "https://arxiv.org/abs/2510.08023"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "On the Singular Values of a Product of Completely Continuous Operators"
+    authors:
+      - "Alfred Horn"
+    id: "https://doi.org/10.1073/pnas.36.7.374"
+    type: paper
+    location: "Product inequality"
+    relationship: adapts
+    author_endorsement: not-contacted
+    note: "The written lower bound uses the partial-product inequality for singular values and includes its finite-dimensional exterior-power proof. The Lean proof of simplex_matching_limit instead uses orthogonalization."
+  - title: "Permutation-Based Pre-trained Model Merging via Reciprocal Orthogonality"
+    authors: ["Akira Ito", "Daiki Chijiwa", "Atsutoshi Kumagai"]
+    id: "https://arxiv.org/abs/2611.13016"
+    type: paper
+    location: "Full text, including the abstract"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Merging pretrained models by reciprocal orthogonality, a different objective from the worst dropout loss of a convex combination."
+
+lean:
+  version: "leanprover/lean4:v4.35.0"
+  mathlib_version: "v4.35.0"
+  target: "SharpLossBarrierAveragingAnyFixedNumberJointly"
+  challenge_file: "Challenge.lean"
+  solution_file: "Solution.lean"
+  comparator_config: "comparator.json"
+  verify_file: "SharpLossBarrierAveragingAnyFixedNumberJointly/Verify.lean"
+  sanity_file: "SharpLossBarrierAveragingAnyFixedNumberJointly/Sanity.lean"
+
+verification:
+  status: "verified"
+  compared_theorems: 8
+  exact_claims: 11
+  total_claims: 11
+  sorry_count: 0
+  native_decide_count: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  human_refereed: false
+  disclosure: "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+
+related_formalizations:
+  - title: "Pippenger–Spencer edge coloring"
+    id: "https://github.com/jtraverso/pippenger-spencer"
+    relationship: independent
+    note: "Juan Pablo Traverso Gianini formalizes a hypergraph edge coloring theorem. The rounding argument here constructs a distribution on tuples of permutations for a given fractional matching."
+  - title: "Pseudorandom hypergraph matchings"
+    id: "https://github.com/jtraverso/pseudorandom-hypergraph-matchings"
+    relationship: independent
+    note: "Juan Pablo Traverso Gianini formalizes pseudorandom hypergraph matchings. Here we bound the sum of the absolute errors in individual edge probabilities in terms of codegrees and missing mass."
+  - title: "The exponent at which Schatten-norm steepest descent on deep linear networks attains its speed limit"
+    id: "unpublished-companion:schatten-steepest-descent-speed-limit-exponent"
+    relationship: adapts
+    note: "Companion work by the same author, not public yet. The written lower bound follows its comparison of partial products of singular values and the summation argument after it. The Lean does not state this comparison. It reaches the lower bound by an argument of its own. The proof of exists_singular_bound uses the Gram-Schmidt process to bound each singular value separately by a product of diagonal entries, one from each layer. In exists_rates_le_meanLoss, convexity of the rate in the logarithm then gives d rates whose mean is bounded by the determinants of the Gram matrices and whose average cost is at most the loss of the uniform average. This lower bound is used in simplex_matching_limit, joint_matching_event and two_model_limit. No code is shared."
+
+status:
+  scope: "All 8 statements in Challenge.lean: the limit of the barrier and its growth with the number of networks, the quantitative form on one event, the case of two networks, the shape of the limiting cost, and four statements about the definitions. No external hypothesis is assumed."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "Lean 4 and Mathlib"
+      tool_setup: "Lean checks the proofs and reports the axioms of the proved statements."
+      prompting_notes: "An AI model wrote the Lean statements and proofs and prepared this package."
+  notes: "AI systems handled mathematical discovery, proof drafting and the Lean 4 formalization. The mechanical checking is done by the Lean 4 kernel through lake build, and Verify.lean reports the axioms of the proved theorems. The human author built and operated the workflow and oversees release decisions. Specific AI model names and versions are not included in this archive."
+
+fidelity:
+  divergences: "Models, layers, blocks and coordinates are numbered from 0. The minimum over relabelings and the maximum over averaging weights are written as an infimum and a supremum, and minimax_attained shows that they are attained. The Hausdorff distance takes values in [0, infinity]. The set of joint Gram matrices of one layer is written with a labeling of all layers, of which only that layer matters."
+
+review:
+  status: unchecked
+  reviewers: []
+  notes: "No human mathematician has yet refereed the proof."
+
+alignment:
+  namespace: "SharpLossBarrierAveragingAnyFixedNumberJointly"
+  theorems:
+    - name: "isCompact_univ_orthogonalGroup"
+      informal: "The group O(d) of real orthogonal matrices is compact."
+    - name: "simplex_matching_limit"
+      informal: "For k, L >= 2 and a, rho > 0, and for ordinary and for signed relabelings, the barrier min_P max_p E(P,p) over all probability vectors p tends to C_{k,L}(rho) in probability as d tends to infinity. For fixed L and rho the limit is strictly increasing in the number of networks k >= 2."
+    - name: "joint_matching_event"
+      informal: "For k, L >= 2 and a, rho > 0 there are K, epsilon > 0 and d_0 such that for each d >= d_0 one event of probability at least 1 - exp(-d^3) has the following properties for both classes of relabelings. The barrier over all probability vectors, and the one for the uniform average alone, are within K sqrt(log d/d) of C_{k,L}(rho). In each hidden layer the set of joint Gram matrices of relabeled networks is within the same Hausdorff distance, in operator norm, of the set of positive definite matrices S with identity diagonal blocks and -log det S_A <= 2d(|A|-1) rho for every set A of at least two networks. If k >= 3, the barrier over averages of at most two networks, and the one for the three midpoints among the first three networks, are at least C_{2,L}(rho) + epsilon."
+    - name: "two_model_limit"
+      informal: "For two networks the barrier tends to C_{2,L}(rho) in probability, and the inverse rate is (1 + sqrt(1 - exp(-2r)))/2 for r >= 0."
+    - name: "rate_bijective"
+      informal: "For k >= 2 the rate J_k is strictly increasing on [1/k,1) and maps it bijectively onto [0, infinity)."
+    - name: "envelope_shape"
+      informal: "For k, L >= 2 let L_* be 7, 5, 4 for k = 2, 3, 4, let it be 3 for 5 <= k <= 11 and 2 for k >= 12. If L < L_*, then C_{k,L} = h_{k,L} on [0, infinity). If L >= L_*, exactly one pair 0 < s < t has a common tangent to the graph of h_{k,L}. On (s,t) the function C_{k,L} is the chord and is strictly below h_{k,L}, and elsewhere on [0, infinity) it equals h_{k,L}."
+    - name: "vertex_networks"
+      informal: "Every relabeled network has unmasked product g I and dropout loss d(1-g), so the excess loss is 0 at the vertices of the simplex when d >= 1."
+    - name: "minimax_attained"
+      informal: "For every nonempty compact set of averaging weights, the maximum over the weights and the minimum over the relabelings are attained. The four sets of weights used in the other theorems are compact, and they are nonempty for k >= 3."

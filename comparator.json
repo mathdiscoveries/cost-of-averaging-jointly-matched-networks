@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "SharpLossBarrierAveragingAnyFixedNumberJointly.isCompact_univ_orthogonalGroup",
+    "SharpLossBarrierAveragingAnyFixedNumberJointly.simplex_matching_limit",
+    "SharpLossBarrierAveragingAnyFixedNumberJointly.joint_matching_event",
+    "SharpLossBarrierAveragingAnyFixedNumberJointly.two_model_limit",
+    "SharpLossBarrierAveragingAnyFixedNumberJointly.rate_bijective",
+    "SharpLossBarrierAveragingAnyFixedNumberJointly.envelope_shape",
+    "SharpLossBarrierAveragingAnyFixedNumberJointly.vertex_networks",
+    "SharpLossBarrierAveragingAnyFixedNumberJointly.minimax_attained"
+  ],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "enable_nanoda": false
+}

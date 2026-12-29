@@ -1,0 +1,588 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "SharpLossBarrierAveragingAnyFixedNumberJointly.IsLabeling",
+      "type": "{k L : ℕ} →\n  {n : Type} →\n    [Fintype n] →\n      [DecidableEq n] →\n        SharpLossBarrierAveragingAnyFixedNumberJointly.LabelClass → (Fin k → Fin L → Matrix n n ℝ) → Prop",
+      "value": "fun {k L : ℕ} {n : Type} [Fintype n] [DecidableEq n] (cls : SharpLossBarrierAveragingAnyFixedNumberJointly.LabelClass)\n    (P : Fin k → Fin L → Matrix n n ℝ) =>\n  (∀ (i : Fin k) (j : Fin L), P i j ∈ SharpLossBarrierAveragingAnyFixedNumberJointly.labelMatrices cls) ∧\n    ∀ (i : Fin k) (j : Fin L), ↑i = 0 → P i j = 1",
+      "value_typed": "fun {k L : ℕ} {n : Type} [Fintype n] [DecidableEq n] (cls : SharpLossBarrierAveragingAnyFixedNumberJointly.LabelClass)\n    (P : Fin k → Fin L → Matrix n n ℝ) =>\n  (∀ (i : Fin k) (j : Fin L), P i j ∈ SharpLossBarrierAveragingAnyFixedNumberJointly.labelMatrices cls) ∧\n    ∀ (i : Fin k) (j : Fin L), (↑i : ℕ) = 0 → P i j = 1"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [],
+          "name": "SharpLossBarrierAveragingAnyFixedNumberJointly.LabelClass.ordinary",
+          "type": "SharpLossBarrierAveragingAnyFixedNumberJointly.LabelClass"
+        },
+        {
+          "arguments": [],
+          "name": "SharpLossBarrierAveragingAnyFixedNumberJointly.LabelClass.signed",
+          "type": "SharpLossBarrierAveragingAnyFixedNumberJointly.LabelClass"
+        }
+      ],
+      "kind": "inductive",
+      "name": "SharpLossBarrierAveragingAnyFixedNumberJointly.LabelClass",
+      "type": "Type"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "first",
+              "type": "Matrix n (Fin d) ℝ"
+            },
+            {
+              "binder": "explicit",
+              "name": "mid",
+              "type": "Fin (L - 1) → Matrix n n ℝ"
+            },
+            {
+              "binder": "explicit",
+              "name": "last",
+              "type": "Matrix (Fin d) n ℝ"
+            }
+          ],
+          "name": "SharpLossBarrierAveragingAnyFixedNumberJointly.Weights.mk",
+          "type": "{L d : ℕ} →\n  {n : Type} →\n    Matrix n (Fin d) ℝ →\n      (Fin (L - 1) → Matrix n n ℝ) → Matrix (Fin d) n ℝ → SharpLossBarrierAveragingAnyFixedNumberJointly.Weights L d n"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "first",
+          "projection": "SharpLossBarrierAveragingAnyFixedNumberJointly.Weights.first",
+          "type": "Matrix n (Fin d) ℝ"
+        },
+        {
+          "binder": "explicit",
+          "name": "mid",
+          "projection": "SharpLossBarrierAveragingAnyFixedNumberJointly.Weights.mid",
+          "type": "Fin (L - 1) → Matrix n n ℝ"
+        },
+        {
+          "binder": "explicit",
+          "name": "last",
+          "projection": "SharpLossBarrierAveragingAnyFixedNumberJointly.Weights.last",
+          "type": "Matrix (Fin d) n ℝ"
+        }
+      ],
+      "kind": "structure",
+      "name": "SharpLossBarrierAveragingAnyFixedNumberJointly.Weights",
+      "type": "ℕ → ℕ → Type → Type"
+    },
+    {
+      "kind": "def",
+      "name": "SharpLossBarrierAveragingAnyFixedNumberJointly.averageWeights",
+      "type": "{k L d : ℕ} →\n  {n : Type} →\n    (Fin k → ℝ) →\n      (Fin k → SharpLossBarrierAveragingAnyFixedNumberJointly.Weights L d n) →\n        SharpLossBarrierAveragingAnyFixedNumberJointly.Weights L d n",
+      "value": "fun {k L d : ℕ} {n : Type} (p : Fin k → ℝ) (W : Fin k → SharpLossBarrierAveragingAnyFixedNumberJointly.Weights L d n) =>\n  { first := ∑ i : Fin k, p i • (W i).first, mid := fun (j : Fin (L - 1)) => ∑ i : Fin k, p i • (W i).mid j,\n    last := ∑ i : Fin k, p i • (W i).last }"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "SharpLossBarrierAveragingAnyFixedNumberJointly.blockCount",
+      "type": "ℝ → ℕ → ℕ",
+      "value": "fun (ρ : ℝ) (d : ℕ) => ⌈Real.exp (ρ * ↑d)⌉₊",
+      "value_typed": "fun (ρ : ℝ) (d : ℕ) => ⌈Real.exp (ρ * (↑d : ℝ))⌉₊"
+    },
+    {
+      "kind": "def",
+      "name": "SharpLossBarrierAveragingAnyFixedNumberJointly.cost",
+      "type": "ℕ → ℕ → ℝ → ℝ",
+      "value": "fun (k L : ℕ) (r : ℝ) => (1 - SharpLossBarrierAveragingAnyFixedNumberJointly.rateInv k r ^ L) ^ 2"
+    },
+    {
+      "kind": "def",
+      "name": "SharpLossBarrierAveragingAnyFixedNumberJointly.envelope",
+      "type": "ℕ → ℕ → ℝ → ℝ",
+      "value": "fun (k L : ℕ) (x : ℝ) =>\n  sInf\n    {v : ℝ |\n      ∃ (m : ℕ) (θ : Fin m → ℝ) (r : Fin m → ℝ),\n        1 ≤ m ∧\n          (∀ (i : Fin m), 0 ≤ θ i) ∧\n            (∀ (i : Fin m), 0 ≤ r i) ∧\n              ∑ i : Fin m, θ i = 1 ∧\n                ∑ i : Fin m, θ i * r i ≤ x ∧\n                  v = ∑ i : Fin m, θ i * SharpLossBarrierAveragingAnyFixedNumberJointly.cost k L (r i)}"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "SharpLossBarrierAveragingAnyFixedNumberJointly.excess",
+      "type": "{k L c d : ℕ} →\n  2 ≤ L →\n    ℝ →\n      (Fin k × Fin L × Fin c → ↥(Matrix.orthogonalGroup (Fin d) ℝ)) →\n        (Fin k → Fin L → Matrix (Fin c × Fin d) (Fin c × Fin d) ℝ) → (Fin k → ℝ) → ℝ",
+      "value": "fun {k L c d : ℕ} (hL : 2 ≤ L) (a : ℝ) (F : Fin k × Fin L × Fin c → ↥(Matrix.orthogonalGroup (Fin d) ℝ))\n    (P : Fin k → Fin L → Matrix (Fin c × Fin d) (Fin c × Fin d) ℝ) (p : Fin k → ℝ) =>\n  (SharpLossBarrierAveragingAnyFixedNumberJointly.risk hL a\n        (SharpLossBarrierAveragingAnyFixedNumberJointly.averageWeights p fun (i : Fin k) =>\n          SharpLossBarrierAveragingAnyFixedNumberJointly.frameWeights hL c\n            (SharpLossBarrierAveragingAnyFixedNumberJointly.outputScale a c L)\n            (SharpLossBarrierAveragingAnyFixedNumberJointly.relabeledFrames F P i)) -\n      ↑d * (1 - SharpLossBarrierAveragingAnyFixedNumberJointly.outputScale a c L)) /\n    ↑d",
+      "value_typed": "fun {k L c d : ℕ} (hL : 2 ≤ L) (a : ℝ) (F : Fin k × Fin L × Fin c → ↥(Matrix.orthogonalGroup (Fin d) ℝ))\n    (P : Fin k → Fin L → Matrix (Fin c × Fin d) (Fin c × Fin d) ℝ) (p : Fin k → ℝ) =>\n  (SharpLossBarrierAveragingAnyFixedNumberJointly.risk hL a\n        (SharpLossBarrierAveragingAnyFixedNumberJointly.averageWeights p fun (i : Fin k) =>\n          SharpLossBarrierAveragingAnyFixedNumberJointly.frameWeights hL c\n            (SharpLossBarrierAveragingAnyFixedNumberJointly.outputScale a c L)\n            (SharpLossBarrierAveragingAnyFixedNumberJointly.relabeledFrames F P i)) -\n      (↑d : ℝ) * (1 - SharpLossBarrierAveragingAnyFixedNumberJointly.outputScale a c L)) /\n    (↑d : ℝ)"
+    },
+    {
+      "equations": [
+        {
+          "name": "SharpLossBarrierAveragingAnyFixedNumberJointly.firstMidpoints.eq_1",
+          "statement": "∀ (k : ℕ), SharpLossBarrierAveragingAnyFixedNumberJointly.firstMidpoints k = {p : Fin k → ℝ | ∃ (i : Fin k) (l : Fin k), i < l ∧ (↑l : ℕ) < 3 ∧ p = Pi.single i (1 / 2) + Pi.single l (1 / 2)}"
+        }
+      ],
+      "kind": "def",
+      "name": "SharpLossBarrierAveragingAnyFixedNumberJointly.firstMidpoints",
+      "type": "(k : ℕ) → Set (Fin k → ℝ)",
+      "value": "fun (k : ℕ) =>\n  {p : Fin k → ℝ | ∃ (i : Fin k) (l : Fin k), i < l ∧ ↑l < 3 ∧ p = Pi.single i (1 / 2) + Pi.single l (1 / 2)}",
+      "value_typed": "fun (k : ℕ) =>\n  {p : Fin k → ℝ | ∃ (i : Fin k) (l : Fin k), i < l ∧ (↑l : ℕ) < 3 ∧ p = Pi.single i (1 / 2) + Pi.single l (1 / 2)}"
+    },
+    {
+      "kind": "def",
+      "name": "SharpLossBarrierAveragingAnyFixedNumberJointly.frame",
+      "type": "{k L c d : ℕ} →\n  (Fin k × Fin L × Fin c → ↥(Matrix.orthogonalGroup (Fin d) ℝ)) → Fin k → Fin L → Matrix (Fin c × Fin d) (Fin d) ℝ",
+      "value": "fun {k L c d : ℕ} (F : Fin k × Fin L × Fin c → ↥(Matrix.orthogonalGroup (Fin d) ℝ)) (i : Fin k) (j : Fin L) =>\n  Matrix.of fun (x : Fin c × Fin d) (s : Fin d) => ↑(F (i, j, x.1)) x.2 s",
+      "value_typed": "fun {k L c d : ℕ} (F : Fin k × Fin L × Fin c → ↥(Matrix.orthogonalGroup (Fin d) ℝ)) (i : Fin k) (j : Fin L) =>\n  (Matrix.of : (Fin c × Fin d → Fin d → ℝ) → Matrix (Fin c × Fin d) (Fin d) ℝ) fun (x : Fin c × Fin d) (s : Fin d) =>\n    (↑(F (i, j, x.1)) : Matrix (Fin d) (Fin d) ℝ) x.2 s"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "equations": [
+        {
+          "cast_targets": [
+            "Nat.cast : ℕ → ℝ"
+          ],
+          "name": "SharpLossBarrierAveragingAnyFixedNumberJointly.frameWeights.eq_1",
+          "statement": "∀ {L d : ℕ} {n : Type} [inst : Fintype n] (hL : 2 ≤ L) (c : ℕ) (g : ℝ) (H : Fin L → Matrix n (Fin d) ℝ), SharpLossBarrierAveragingAnyFixedNumberJointly.frameWeights hL c g H = { first := H ⟨0, ⋯⟩, mid := fun (j : Fin (L - 1)) => (↑c : ℝ)⁻¹ • (H ⟨(↑j : ℕ) + 1, ⋯⟩ * (H ⟨(↑j : ℕ), ⋯⟩).transpose), last := (g / (↑c : ℝ)) • (H ⟨L - 1, ⋯⟩).transpose }"
+        }
+      ],
+      "kind": "def",
+      "name": "SharpLossBarrierAveragingAnyFixedNumberJointly.frameWeights",
+      "type": "{L d : ℕ} →\n  {n : Type} →\n    [Fintype n] →\n      2 ≤ L → ℕ → ℝ → (Fin L → Matrix n (Fin d) ℝ) → SharpLossBarrierAveragingAnyFixedNumberJointly.Weights L d n",
+      "value": "fun {L d : ℕ} {n : Type} [Fintype n] (hL : 2 ≤ L) (c : ℕ) (g : ℝ) (H : Fin L → Matrix n (Fin d) ℝ) =>\n  { first := H ⟨0, ⋯⟩, mid := fun (j : Fin (L - 1)) => (↑c)⁻¹ • (H ⟨↑j + 1, ⋯⟩ * (H ⟨↑j, ⋯⟩).transpose),\n    last := (g / ↑c) • (H ⟨L - 1, ⋯⟩).transpose }",
+      "value_typed": "fun {L d : ℕ} {n : Type} [Fintype n] (hL : 2 ≤ L) (c : ℕ) (g : ℝ) (H : Fin L → Matrix n (Fin d) ℝ) =>\n  { first := H ⟨0, ⋯⟩, mid := fun (j : Fin (L - 1)) => (↑c : ℝ)⁻¹ • (H ⟨(↑j : ℕ) + 1, ⋯⟩ * (H ⟨(↑j : ℕ), ⋯⟩).transpose),\n    last := (g / (↑c : ℝ)) • (H ⟨L - 1, ⋯⟩).transpose }"
+    },
+    {
+      "kind": "def",
+      "name": "SharpLossBarrierAveragingAnyFixedNumberJointly.frobSq",
+      "type": "{m n : Type} → [Fintype m] → [Fintype n] → Matrix m n ℝ → ℝ",
+      "value": "fun {m n : Type} [Fintype m] [Fintype n] (X : Matrix m n ℝ) => ∑ i : m, ∑ j : n, X i j ^ 2"
+    },
+    {
+      "kind": "def",
+      "name": "SharpLossBarrierAveragingAnyFixedNumberJointly.gramDist",
+      "type": "{n : Type} → [Fintype n] → [DecidableEq n] → Set (Matrix n n ℝ) → Set (Matrix n n ℝ) → ENNReal",
+      "value": "fun {n : Type} [Fintype n] [DecidableEq n] (U V : Set (Matrix n n ℝ)) => Metric.hausdorffEDist U V"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "SharpLossBarrierAveragingAnyFixedNumberJointly.gramRegion",
+      "type": "(k d : ℕ) → ℝ → Set (Matrix (Fin k × Fin d) (Fin k × Fin d) ℝ)",
+      "value": "fun (k d : ℕ) (ρ : ℝ) =>\n  {S : Matrix (Fin k × Fin d) (Fin k × Fin d) ℝ |\n    S.PosDef ∧\n      (∀ (i : Fin k) (s t : Fin d), S (i, s) (i, t) = 1 s t) ∧\n        ∀ (A : Finset (Fin k)),\n          2 ≤ A.card →\n            -Real.log (S.submatrix (fun (x : ↥A × Fin d) => (↑x.1, x.2)) fun (x : ↥A × Fin d) => (↑x.1, x.2)).det /\n                (2 * ↑d) ≤\n              (↑A.card - 1) * ρ}",
+      "value_typed": "fun (k d : ℕ) (ρ : ℝ) =>\n  {S : Matrix (Fin k × Fin d) (Fin k × Fin d) ℝ |\n    S.PosDef ∧\n      (∀ (i : Fin k) (s t : Fin d), S (i, s) (i, t) = 1 s t) ∧\n        ∀ (A : Finset (Fin k)),\n          2 ≤ A.card →\n            -Real.log\n                    (S.submatrix (fun (x : ↥A × Fin d) => ((↑x.1 : Fin k), x.2)) fun (x : ↥A × Fin d) =>\n                        ((↑x.1 : Fin k), x.2)).det /\n                (2 * (↑d : ℝ)) ≤\n              ((↑A.card : ℝ) - 1) * ρ}"
+    },
+    {
+      "equations": [
+        {
+          "name": "SharpLossBarrierAveragingAnyFixedNumberJointly.haarOrthogonal.eq_1",
+          "statement": "∀ (d : ℕ), SharpLossBarrierAveragingAnyFixedNumberJointly.haarOrthogonal d = MeasureTheory.Measure.haarMeasure { carrier := Set.univ, isCompact' := ⋯, interior_nonempty' := ⋯ }"
+        }
+      ],
+      "kind": "def",
+      "name": "SharpLossBarrierAveragingAnyFixedNumberJointly.haarOrthogonal",
+      "type": "(d : ℕ) → MeasureTheory.Measure ↥(Matrix.orthogonalGroup (Fin d) ℝ)",
+      "value": "fun (d : ℕ) => MeasureTheory.Measure.haarMeasure { carrier := Set.univ, isCompact' := ⋯, interior_nonempty' := ⋯ }"
+    },
+    {
+      "kind": "def",
+      "name": "SharpLossBarrierAveragingAnyFixedNumberJointly.haarStackLaw",
+      "type": "(k L c d : ℕ) → MeasureTheory.Measure (Fin k × Fin L × Fin c → ↥(Matrix.orthogonalGroup (Fin d) ℝ))",
+      "value": "fun (k L c d : ℕ) =>\n  MeasureTheory.Measure.pi fun (x : Fin k × Fin L × Fin c) =>\n    SharpLossBarrierAveragingAnyFixedNumberJointly.haarOrthogonal d"
+    },
+    {
+      "equations": [
+        {
+          "name": "SharpLossBarrierAveragingAnyFixedNumberJointly.hiddenMap.eq_1",
+          "statement": "∀ {L d : ℕ} {n : Type} [inst : Fintype n] [inst_1 : DecidableEq n] (W : SharpLossBarrierAveragingAnyFixedNumberJointly.Weights L d n) (D : Fin L → n → ℝ) (h : 0 < L), SharpLossBarrierAveragingAnyFixedNumberJointly.hiddenMap W D 0 h = Matrix.diagonal (D ⟨0, h⟩) * W.first"
+        },
+        {
+          "name": "SharpLossBarrierAveragingAnyFixedNumberJointly.hiddenMap.eq_2",
+          "statement": "∀ {L d : ℕ} {n : Type} [inst : Fintype n] [inst_1 : DecidableEq n] (W : SharpLossBarrierAveragingAnyFixedNumberJointly.Weights L d n) (D : Fin L → n → ℝ) (j : ℕ) (h : j + 1 < L), SharpLossBarrierAveragingAnyFixedNumberJointly.hiddenMap W D j.succ h = Matrix.diagonal (D ⟨j + 1, h⟩) * (W.mid ⟨j, ⋯⟩ * SharpLossBarrierAveragingAnyFixedNumberJointly.hiddenMap W D j ⋯)"
+        }
+      ],
+      "kind": "def",
+      "name": "SharpLossBarrierAveragingAnyFixedNumberJointly.hiddenMap",
+      "type": "{L d : ℕ} →\n  {n : Type} →\n    [Fintype n] →\n      [DecidableEq n] →\n        SharpLossBarrierAveragingAnyFixedNumberJointly.Weights L d n →\n          (Fin L → n → ℝ) → (j : ℕ) → j < L → Matrix n (Fin d) ℝ",
+      "value": "fun {L d : ℕ} {n : Type} [Fintype n] [DecidableEq n] (W : SharpLossBarrierAveragingAnyFixedNumberJointly.Weights L d n)\n    (D : Fin L → n → ℝ) (x : ℕ) (x_1 : x < L) =>\n  Nat.brecOn (motive := fun (x : ℕ) => x < L → Matrix n (Fin d) ℝ) x\n    (SharpLossBarrierAveragingAnyFixedNumberJointly.hiddenMap._f W D) x_1"
+    },
+    {
+      "kind": "def",
+      "name": "SharpLossBarrierAveragingAnyFixedNumberJointly.labelMatrices",
+      "type": "{n : Type} →\n  [Fintype n] → [DecidableEq n] → SharpLossBarrierAveragingAnyFixedNumberJointly.LabelClass → Set (Matrix n n ℝ)",
+      "value": "fun {n : Type} [Fintype n] [DecidableEq n] (x : SharpLossBarrierAveragingAnyFixedNumberJointly.LabelClass) =>\n  match x with\n  | SharpLossBarrierAveragingAnyFixedNumberJointly.LabelClass.ordinary =>\n    {P : Matrix n n ℝ | ∃ (σ : Equiv.Perm n), P = Equiv.Perm.permMatrix ℝ σ}\n  | SharpLossBarrierAveragingAnyFixedNumberJointly.LabelClass.signed =>\n    {P : Matrix n n ℝ |\n      (∀ (x : n), ∃! y : n, P x y ≠ 0) ∧\n        (∀ (y : n), ∃! x : n, P x y ≠ 0) ∧ ∀ (x y : n), P x y = 0 ∨ P x y = 1 ∨ P x y = -1}"
+    },
+    {
+      "equations": [
+        {
+          "name": "SharpLossBarrierAveragingAnyFixedNumberJointly.maskLaw.eq_1",
+          "statement": "∀ (a : ℝ), SharpLossBarrierAveragingAnyFixedNumberJointly.maskLaw a = ENNReal.ofReal (1 / (1 + a)) • MeasureTheory.Measure.dirac (1 + a) + ENNReal.ofReal (a / (1 + a)) • MeasureTheory.Measure.dirac 0"
+        }
+      ],
+      "kind": "def",
+      "name": "SharpLossBarrierAveragingAnyFixedNumberJointly.maskLaw",
+      "type": "ℝ → MeasureTheory.Measure ℝ",
+      "value": "fun (a : ℝ) =>\n  ENNReal.ofReal (1 / (1 + a)) • MeasureTheory.Measure.dirac (1 + a) +\n    ENNReal.ofReal (a / (1 + a)) • MeasureTheory.Measure.dirac 0"
+    },
+    {
+      "kind": "def",
+      "name": "SharpLossBarrierAveragingAnyFixedNumberJointly.maskedMap",
+      "type": "{L d : ℕ} →\n  {n : Type} →\n    [Fintype n] →\n      [DecidableEq n] →\n        2 ≤ L →\n          SharpLossBarrierAveragingAnyFixedNumberJointly.Weights L d n → (Fin L → n → ℝ) → Matrix (Fin d) (Fin d) ℝ",
+      "value": "fun {L d : ℕ} {n : Type} [Fintype n] [DecidableEq n] (hL : 2 ≤ L)\n    (W : SharpLossBarrierAveragingAnyFixedNumberJointly.Weights L d n) (D : Fin L → n → ℝ) =>\n  W.last * SharpLossBarrierAveragingAnyFixedNumberJointly.hiddenMap W D (L - 1) ⋯"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "SharpLossBarrierAveragingAnyFixedNumberJointly.matchedGrams",
+      "type": "{k L c d : ℕ} →\n  SharpLossBarrierAveragingAnyFixedNumberJointly.LabelClass →\n    (Fin k × Fin L × Fin c → ↥(Matrix.orthogonalGroup (Fin d) ℝ)) →\n      Fin L → Set (Matrix (Fin k × Fin d) (Fin k × Fin d) ℝ)",
+      "value": "fun {k L c d : ℕ} (cls : SharpLossBarrierAveragingAnyFixedNumberJointly.LabelClass)\n    (F : Fin k × Fin L × Fin c → ↥(Matrix.orthogonalGroup (Fin d) ℝ)) (j : Fin L) =>\n  {S : Matrix (Fin k × Fin d) (Fin k × Fin d) ℝ |\n    ∃ (P : Fin k → Fin L → Matrix (Fin c × Fin d) (Fin c × Fin d) ℝ),\n      SharpLossBarrierAveragingAnyFixedNumberJointly.IsLabeling cls P ∧\n        S =\n          Matrix.of fun (x y : Fin k × Fin d) =>\n            ((SharpLossBarrierAveragingAnyFixedNumberJointly.relabeledFrames F P x.1 j).transpose *\n                  SharpLossBarrierAveragingAnyFixedNumberJointly.relabeledFrames F P y.1 j)\n                x.2 y.2 /\n              ↑c}",
+      "value_typed": "fun {k L c d : ℕ} (cls : SharpLossBarrierAveragingAnyFixedNumberJointly.LabelClass)\n    (F : Fin k × Fin L × Fin c → ↥(Matrix.orthogonalGroup (Fin d) ℝ)) (j : Fin L) =>\n  {S : Matrix (Fin k × Fin d) (Fin k × Fin d) ℝ |\n    ∃ (P : Fin k → Fin L → Matrix (Fin c × Fin d) (Fin c × Fin d) ℝ),\n      SharpLossBarrierAveragingAnyFixedNumberJointly.IsLabeling cls P ∧\n        S =\n          (Matrix.of : (Fin k × Fin d → Fin k × Fin d → ℝ) → Matrix (Fin k × Fin d) (Fin k × Fin d) ℝ)\n            fun (x y : Fin k × Fin d) =>\n            ((SharpLossBarrierAveragingAnyFixedNumberJointly.relabeledFrames F P x.1 j).transpose *\n                  SharpLossBarrierAveragingAnyFixedNumberJointly.relabeledFrames F P y.1 j)\n                x.2 y.2 /\n              (↑c : ℝ)}"
+    },
+    {
+      "kind": "def",
+      "name": "SharpLossBarrierAveragingAnyFixedNumberJointly.minimaxExcess",
+      "type": "{k L c d : ℕ} →\n  2 ≤ L →\n    SharpLossBarrierAveragingAnyFixedNumberJointly.LabelClass →\n      ℝ → (Fin k × Fin L × Fin c → ↥(Matrix.orthogonalGroup (Fin d) ℝ)) → Set (Fin k → ℝ) → ℝ",
+      "value": "fun {k L c d : ℕ} (hL : 2 ≤ L) (cls : SharpLossBarrierAveragingAnyFixedNumberJointly.LabelClass) (a : ℝ)\n    (F : Fin k × Fin L × Fin c → ↥(Matrix.orthogonalGroup (Fin d) ℝ)) (T : Set (Fin k → ℝ)) =>\n  sInf\n    {v : ℝ |\n      ∃ (P : Fin k → Fin L → Matrix (Fin c × Fin d) (Fin c × Fin d) ℝ),\n        SharpLossBarrierAveragingAnyFixedNumberJointly.IsLabeling cls P ∧\n          v = sSup ((fun (p : Fin k → ℝ) => SharpLossBarrierAveragingAnyFixedNumberJointly.excess hL a F P p) '' T)}"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "SharpLossBarrierAveragingAnyFixedNumberJointly.outputScale",
+      "type": "ℝ → ℕ → ℕ → ℝ",
+      "value": "fun (a : ℝ) (c L : ℕ) => (↑c / (↑c + a)) ^ L",
+      "value_typed": "fun (a : ℝ) (c L : ℕ) => ((↑c : ℝ) / ((↑c : ℝ) + a)) ^ L"
+    },
+    {
+      "kind": "def",
+      "name": "SharpLossBarrierAveragingAnyFixedNumberJointly.pairPoints",
+      "type": "(k : ℕ) → Set (Fin k → ℝ)",
+      "value": "fun (k : ℕ) =>\n  {p : Fin k → ℝ |\n    p ∈ SharpLossBarrierAveragingAnyFixedNumberJointly.probVectors k ∧\n      ∃ (i : Fin k) (l : Fin k), ∀ (m : Fin k), m ≠ i → m ≠ l → p m = 0}"
+    },
+    {
+      "kind": "def",
+      "name": "SharpLossBarrierAveragingAnyFixedNumberJointly.probVectors",
+      "type": "(k : ℕ) → Set (Fin k → ℝ)",
+      "value": "fun (k : ℕ) => {p : Fin k → ℝ | (∀ (i : Fin k), 0 ≤ p i) ∧ ∑ i : Fin k, p i = 1}"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "SharpLossBarrierAveragingAnyFixedNumberJointly.rate",
+      "type": "ℕ → ℝ → ℝ",
+      "value": "fun (k : ℕ) (u : ℝ) => -(Real.log (↑k * u) + (↑k - 1) * Real.log (↑k * (1 - u) / (↑k - 1))) / (2 * (↑k - 1))",
+      "value_typed": "fun (k : ℕ) (u : ℝ) =>\n  -(Real.log ((↑k : ℝ) * u) + ((↑k : ℝ) - 1) * Real.log ((↑k : ℝ) * (1 - u) / ((↑k : ℝ) - 1))) / (2 * ((↑k : ℝ) - 1))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "SharpLossBarrierAveragingAnyFixedNumberJointly.rateInv",
+      "type": "ℕ → ℝ → ℝ",
+      "value": "fun (k : ℕ) (r : ℝ) => Function.invFunOn (SharpLossBarrierAveragingAnyFixedNumberJointly.rate k) (Set.Ico (1 / ↑k) 1) r",
+      "value_typed": "fun (k : ℕ) (r : ℝ) =>\n  Function.invFunOn (SharpLossBarrierAveragingAnyFixedNumberJointly.rate k) (Set.Ico (1 / (↑k : ℝ)) 1) r"
+    },
+    {
+      "kind": "def",
+      "name": "SharpLossBarrierAveragingAnyFixedNumberJointly.relabeledFrames",
+      "type": "{k L c d : ℕ} →\n  (Fin k × Fin L × Fin c → ↥(Matrix.orthogonalGroup (Fin d) ℝ)) →\n    (Fin k → Fin L → Matrix (Fin c × Fin d) (Fin c × Fin d) ℝ) → Fin k → Fin L → Matrix (Fin c × Fin d) (Fin d) ℝ",
+      "value": "fun {k L c d : ℕ} (F : Fin k × Fin L × Fin c → ↥(Matrix.orthogonalGroup (Fin d) ℝ))\n    (P : Fin k → Fin L → Matrix (Fin c × Fin d) (Fin c × Fin d) ℝ) (i : Fin k) (j : Fin L) =>\n  P i j * SharpLossBarrierAveragingAnyFixedNumberJointly.frame F i j"
+    },
+    {
+      "kind": "def",
+      "name": "SharpLossBarrierAveragingAnyFixedNumberJointly.risk",
+      "type": "{L d : ℕ} →\n  {n : Type} →\n    [Fintype n] → [DecidableEq n] → 2 ≤ L → ℝ → SharpLossBarrierAveragingAnyFixedNumberJointly.Weights L d n → ℝ",
+      "value": "fun {L d : ℕ} {n : Type} [Fintype n] [DecidableEq n] (hL : 2 ≤ L) (a : ℝ)\n    (W : SharpLossBarrierAveragingAnyFixedNumberJointly.Weights L d n) =>\n  ∫ (D : Fin L → n → ℝ),\n    SharpLossBarrierAveragingAnyFixedNumberJointly.frobSq\n      (SharpLossBarrierAveragingAnyFixedNumberJointly.maskedMap hL W D -\n        1) ∂MeasureTheory.Measure.pi fun (x : Fin L) =>\n      MeasureTheory.Measure.pi fun (x : n) => SharpLossBarrierAveragingAnyFixedNumberJointly.maskLaw a"
+    },
+    {
+      "kind": "def",
+      "name": "SharpLossBarrierAveragingAnyFixedNumberJointly.thresholdDepth",
+      "type": "ℕ → ℕ",
+      "value": "fun (k : ℕ) => if k = 2 then 7 else if k = 3 then 5 else if k = 4 then 4 else if k ≤ 11 then 3 else 2"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "SharpLossBarrierAveragingAnyFixedNumberJointly.Weights.mk",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "SharpLossBarrierAveragingAnyFixedNumberJointly.Weights.mk.inj",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "SharpLossBarrierAveragingAnyFixedNumberJointly.Weights.mk.injEq",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "SharpLossBarrierAveragingAnyFixedNumberJointly.Weights.rec",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "SharpLossBarrierAveragingAnyFixedNumberJointly.averageWeights",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "SharpLossBarrierAveragingAnyFixedNumberJointly.envelope",
+      "details": [
+        "InfSet.sInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SharpLossBarrierAveragingAnyFixedNumberJointly.envelope_shape",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SharpLossBarrierAveragingAnyFixedNumberJointly.excess",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SharpLossBarrierAveragingAnyFixedNumberJointly.firstMidpoints",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SharpLossBarrierAveragingAnyFixedNumberJointly.frameWeights",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real",
+        "Inv.inv",
+        "Inv.inv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SharpLossBarrierAveragingAnyFixedNumberJointly.frameWeights",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "SharpLossBarrierAveragingAnyFixedNumberJointly.gramRegion",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SharpLossBarrierAveragingAnyFixedNumberJointly.gramRegion",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SharpLossBarrierAveragingAnyFixedNumberJointly.joint_matching_event",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SharpLossBarrierAveragingAnyFixedNumberJointly.joint_matching_event",
+      "details": [
+        "Real.log",
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SharpLossBarrierAveragingAnyFixedNumberJointly.maskLaw",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SharpLossBarrierAveragingAnyFixedNumberJointly.maskedMap",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "SharpLossBarrierAveragingAnyFixedNumberJointly.matchedGrams",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SharpLossBarrierAveragingAnyFixedNumberJointly.minimaxExcess",
+      "details": [
+        "InfSet.sInf",
+        "SupSet.sSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SharpLossBarrierAveragingAnyFixedNumberJointly.minimax_attained",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SharpLossBarrierAveragingAnyFixedNumberJointly.outputScale",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SharpLossBarrierAveragingAnyFixedNumberJointly.rate",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SharpLossBarrierAveragingAnyFixedNumberJointly.rate",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SharpLossBarrierAveragingAnyFixedNumberJointly.rateInv",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SharpLossBarrierAveragingAnyFixedNumberJointly.rate_bijective",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SharpLossBarrierAveragingAnyFixedNumberJointly.risk",
+      "details": [
+        "MeasureTheory.integral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SharpLossBarrierAveragingAnyFixedNumberJointly.two_model_limit",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SharpLossBarrierAveragingAnyFixedNumberJointly.two_model_limit",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "SharpLossBarrierAveragingAnyFixedNumberJointly.envelope_shape",
+      "statement": "∀ (k L : ℕ), 2 ≤ k → 2 ≤ L → (L < SharpLossBarrierAveragingAnyFixedNumberJointly.thresholdDepth k → ∀ (x : ℝ), 0 ≤ x → SharpLossBarrierAveragingAnyFixedNumberJointly.envelope k L x = SharpLossBarrierAveragingAnyFixedNumberJointly.cost k L x) ∧ (SharpLossBarrierAveragingAnyFixedNumberJointly.thresholdDepth k ≤ L → ∃ (s : ℝ) (t : ℝ), 0 < s ∧ s < t ∧ HasDerivAt (SharpLossBarrierAveragingAnyFixedNumberJointly.cost k L) ((SharpLossBarrierAveragingAnyFixedNumberJointly.cost k L t - SharpLossBarrierAveragingAnyFixedNumberJointly.cost k L s) / (t - s)) s ∧ HasDerivAt (SharpLossBarrierAveragingAnyFixedNumberJointly.cost k L) ((SharpLossBarrierAveragingAnyFixedNumberJointly.cost k L t - SharpLossBarrierAveragingAnyFixedNumberJointly.cost k L s) / (t - s)) t ∧ (∀ (s' t' : ℝ), 0 < s' → s' < t' → HasDerivAt (SharpLossBarrierAveragingAnyFixedNumberJointly.cost k L) ((SharpLossBarrierAveragingAnyFixedNumberJointly.cost k L t' - SharpLossBarrierAveragingAnyFixedNumberJointly.cost k L s') / (t' - s')) s' → HasDerivAt (SharpLossBarrierAveragingAnyFixedNumberJointly.cost k L) ((SharpLossBarrierAveragingAnyFixedNumberJointly.cost k L t' - SharpLossBarrierAveragingAnyFixedNumberJointly.cost k L s') / (t' - s')) t' → s' = s ∧ t' = t) ∧ (∀ x ∈ Set.Ioo s t, SharpLossBarrierAveragingAnyFixedNumberJointly.envelope k L x = SharpLossBarrierAveragingAnyFixedNumberJointly.cost k L s + (SharpLossBarrierAveragingAnyFixedNumberJointly.cost k L t - SharpLossBarrierAveragingAnyFixedNumberJointly.cost k L s) / (t - s) * (x - s) ∧ SharpLossBarrierAveragingAnyFixedNumberJointly.envelope k L x < SharpLossBarrierAveragingAnyFixedNumberJointly.cost k L x) ∧ ∀ (x : ℝ), 0 ≤ x → x ∉ Set.Ioo s t → SharpLossBarrierAveragingAnyFixedNumberJointly.envelope k L x = SharpLossBarrierAveragingAnyFixedNumberJointly.cost k L x)",
+      "statement_sha256": "f1d83850bea245d7e60c0cd94a1a880a98ebb701d1216bbdab051e76c548686d"
+    },
+    {
+      "name": "SharpLossBarrierAveragingAnyFixedNumberJointly.isCompact_univ_orthogonalGroup",
+      "statement": "∀ (d : ℕ), IsCompact Set.univ",
+      "statement_sha256": "3e20656a4afc751c07d7770b5890c7f7200c109bd1a0d7edf243c854509f1d10"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "SharpLossBarrierAveragingAnyFixedNumberJointly.joint_matching_event",
+      "statement": "∀ (k L : ℕ), 2 ≤ k → ∀ (hL : 2 ≤ L) (a ρ : ℝ), 0 < a → 0 < ρ → ∃ (K : ℝ) (ε : ℝ) (d₀ : ℕ), 0 < ε ∧ ∀ (d : ℕ), d₀ ≤ d → ∃ (G : Set (Fin k × Fin L × Fin (SharpLossBarrierAveragingAnyFixedNumberJointly.blockCount ρ d) → ↥(Matrix.orthogonalGroup (Fin d) ℝ))), MeasurableSet G ∧ ENNReal.ofReal (1 - Real.exp (-↑d ^ 3)) ≤ (SharpLossBarrierAveragingAnyFixedNumberJointly.haarStackLaw k L (SharpLossBarrierAveragingAnyFixedNumberJointly.blockCount ρ d) d) G ∧ ∀ F ∈ G, ∀ (cls : SharpLossBarrierAveragingAnyFixedNumberJointly.LabelClass), |SharpLossBarrierAveragingAnyFixedNumberJointly.minimaxExcess hL cls a F (SharpLossBarrierAveragingAnyFixedNumberJointly.probVectors k) - SharpLossBarrierAveragingAnyFixedNumberJointly.envelope k L ρ| ≤ K * √(Real.log ↑d / ↑d) ∧ |SharpLossBarrierAveragingAnyFixedNumberJointly.minimaxExcess hL cls a F {fun (x : Fin k) => 1 / ↑k} - SharpLossBarrierAveragingAnyFixedNumberJointly.envelope k L ρ| ≤ K * √(Real.log ↑d / ↑d) ∧ (∀ (j : Fin L), SharpLossBarrierAveragingAnyFixedNumberJointly.gramDist (SharpLossBarrierAveragingAnyFixedNumberJointly.matchedGrams cls F j) (SharpLossBarrierAveragingAnyFixedNumberJointly.gramRegion k d ρ) ≤ ENNReal.ofReal (K * √(Real.log ↑d / ↑d))) ∧ (3 ≤ k → SharpLossBarrierAveragingAnyFixedNumberJointly.envelope 2 L ρ + ε ≤ SharpLossBarrierAveragingAnyFixedNumberJointly.minimaxExcess hL cls a F (SharpLossBarrierAveragingAnyFixedNumberJointly.pairPoints k) ∧ SharpLossBarrierAveragingAnyFixedNumberJointly.envelope 2 L ρ + ε ≤ SharpLossBarrierAveragingAnyFixedNumberJointly.minimaxExcess hL cls a F (SharpLossBarrierAveragingAnyFixedNumberJointly.firstMidpoints k))",
+      "statement_sha256": "c0451e507ae3d9f2d0fcc17aea062d36f8c12dc7c47a452d2dd14422feb72656",
+      "statement_typed": "∀ (k L : ℕ), 2 ≤ k → ∀ (hL : 2 ≤ L) (a ρ : ℝ), 0 < a → 0 < ρ → ∃ (K : ℝ) (ε : ℝ) (d₀ : ℕ), 0 < ε ∧ ∀ (d : ℕ), d₀ ≤ d → ∃ (G : Set (Fin k × Fin L × Fin (SharpLossBarrierAveragingAnyFixedNumberJointly.blockCount ρ d) → ↥(Matrix.orthogonalGroup (Fin d) ℝ))), MeasurableSet G ∧ ENNReal.ofReal (1 - Real.exp (-(↑d : ℝ) ^ 3)) ≤ (SharpLossBarrierAveragingAnyFixedNumberJointly.haarStackLaw k L (SharpLossBarrierAveragingAnyFixedNumberJointly.blockCount ρ d) d : Set (Fin k × Fin L × Fin (SharpLossBarrierAveragingAnyFixedNumberJointly.blockCount ρ d) → ↥(Matrix.orthogonalGroup (Fin d) ℝ)) → ENNReal) G ∧ ∀ F ∈ G, ∀ (cls : SharpLossBarrierAveragingAnyFixedNumberJointly.LabelClass), |SharpLossBarrierAveragingAnyFixedNumberJointly.minimaxExcess hL cls a F (SharpLossBarrierAveragingAnyFixedNumberJointly.probVectors k) - SharpLossBarrierAveragingAnyFixedNumberJointly.envelope k L ρ| ≤ K * √(Real.log (↑d : ℝ) / (↑d : ℝ)) ∧ |SharpLossBarrierAveragingAnyFixedNumberJointly.minimaxExcess hL cls a F {fun (x : Fin k) => 1 / (↑k : ℝ)} - SharpLossBarrierAveragingAnyFixedNumberJointly.envelope k L ρ| ≤ K * √(Real.log (↑d : ℝ) / (↑d : ℝ)) ∧ (∀ (j : Fin L), SharpLossBarrierAveragingAnyFixedNumberJointly.gramDist (SharpLossBarrierAveragingAnyFixedNumberJointly.matchedGrams cls F j) (SharpLossBarrierAveragingAnyFixedNumberJointly.gramRegion k d ρ) ≤ ENNReal.ofReal (K * √(Real.log (↑d : ℝ) / (↑d : ℝ)))) ∧ (3 ≤ k → SharpLossBarrierAveragingAnyFixedNumberJointly.envelope 2 L ρ + ε ≤ SharpLossBarrierAveragingAnyFixedNumberJointly.minimaxExcess hL cls a F (SharpLossBarrierAveragingAnyFixedNumberJointly.pairPoints k) ∧ SharpLossBarrierAveragingAnyFixedNumberJointly.envelope 2 L ρ + ε ≤ SharpLossBarrierAveragingAnyFixedNumberJointly.minimaxExcess hL cls a F (SharpLossBarrierAveragingAnyFixedNumberJointly.firstMidpoints k))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "SharpLossBarrierAveragingAnyFixedNumberJointly.minimax_attained",
+      "statement": "∀ {k L c d : ℕ} (hL : 2 ≤ L) (a : ℝ), 0 < a → (∀ (F : Fin k × Fin L × Fin c → ↥(Matrix.orthogonalGroup (Fin d) ℝ)) (cls : SharpLossBarrierAveragingAnyFixedNumberJointly.LabelClass) (T : Set (Fin k → ℝ)), IsCompact T → T.Nonempty → ∃ (P : Fin k → Fin L → Matrix (Fin c × Fin d) (Fin c × Fin d) ℝ), SharpLossBarrierAveragingAnyFixedNumberJointly.IsLabeling cls P ∧ (∃ p ∈ T, SharpLossBarrierAveragingAnyFixedNumberJointly.excess hL a F P p = SharpLossBarrierAveragingAnyFixedNumberJointly.minimaxExcess hL cls a F T ∧ ∀ q ∈ T, SharpLossBarrierAveragingAnyFixedNumberJointly.excess hL a F P q ≤ SharpLossBarrierAveragingAnyFixedNumberJointly.excess hL a F P p) ∧ ∀ (P' : Fin k → Fin L → Matrix (Fin c × Fin d) (Fin c × Fin d) ℝ), SharpLossBarrierAveragingAnyFixedNumberJointly.IsLabeling cls P' → ∃ q ∈ T, SharpLossBarrierAveragingAnyFixedNumberJointly.minimaxExcess hL cls a F T ≤ SharpLossBarrierAveragingAnyFixedNumberJointly.excess hL a F P' q) ∧ ∀ T ∈ {SharpLossBarrierAveragingAnyFixedNumberJointly.probVectors k, {fun (x : Fin k) => 1 / ↑k}, SharpLossBarrierAveragingAnyFixedNumberJointly.pairPoints k, SharpLossBarrierAveragingAnyFixedNumberJointly.firstMidpoints k}, IsCompact T ∧ (3 ≤ k → T.Nonempty)",
+      "statement_sha256": "2a7b84b6b7e22b80e0749bc99bc1dbe94b9e8205ed85b3580506b189ff5c3e21",
+      "statement_typed": "∀ {k L c d : ℕ} (hL : 2 ≤ L) (a : ℝ), 0 < a → (∀ (F : Fin k × Fin L × Fin c → ↥(Matrix.orthogonalGroup (Fin d) ℝ)) (cls : SharpLossBarrierAveragingAnyFixedNumberJointly.LabelClass) (T : Set (Fin k → ℝ)), IsCompact T → T.Nonempty → ∃ (P : Fin k → Fin L → Matrix (Fin c × Fin d) (Fin c × Fin d) ℝ), SharpLossBarrierAveragingAnyFixedNumberJointly.IsLabeling cls P ∧ (∃ p ∈ T, SharpLossBarrierAveragingAnyFixedNumberJointly.excess hL a F P p = SharpLossBarrierAveragingAnyFixedNumberJointly.minimaxExcess hL cls a F T ∧ ∀ q ∈ T, SharpLossBarrierAveragingAnyFixedNumberJointly.excess hL a F P q ≤ SharpLossBarrierAveragingAnyFixedNumberJointly.excess hL a F P p) ∧ ∀ (P' : Fin k → Fin L → Matrix (Fin c × Fin d) (Fin c × Fin d) ℝ), SharpLossBarrierAveragingAnyFixedNumberJointly.IsLabeling cls P' → ∃ q ∈ T, SharpLossBarrierAveragingAnyFixedNumberJointly.minimaxExcess hL cls a F T ≤ SharpLossBarrierAveragingAnyFixedNumberJointly.excess hL a F P' q) ∧ ∀ T ∈ {SharpLossBarrierAveragingAnyFixedNumberJointly.probVectors k, {fun (x : Fin k) => 1 / (↑k : ℝ)}, SharpLossBarrierAveragingAnyFixedNumberJointly.pairPoints k, SharpLossBarrierAveragingAnyFixedNumberJointly.firstMidpoints k}, IsCompact T ∧ (3 ≤ k → T.Nonempty)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "SharpLossBarrierAveragingAnyFixedNumberJointly.rate_bijective",
+      "statement": "∀ (k : ℕ), 2 ≤ k → StrictMonoOn (SharpLossBarrierAveragingAnyFixedNumberJointly.rate k) (Set.Ico (1 / ↑k) 1) ∧ Set.BijOn (SharpLossBarrierAveragingAnyFixedNumberJointly.rate k) (Set.Ico (1 / ↑k) 1) (Set.Ici 0)",
+      "statement_sha256": "28eb02bbb3c84c85cdab5643711e8fcb4a8bd4a6596d7751f180bb9f708b2e95",
+      "statement_typed": "∀ (k : ℕ), 2 ≤ k → StrictMonoOn (SharpLossBarrierAveragingAnyFixedNumberJointly.rate k) (Set.Ico (1 / (↑k : ℝ)) 1) ∧ Set.BijOn (SharpLossBarrierAveragingAnyFixedNumberJointly.rate k) (Set.Ico (1 / (↑k : ℝ)) 1) (Set.Ici 0)"
+    },
+    {
+      "name": "SharpLossBarrierAveragingAnyFixedNumberJointly.simplex_matching_limit",
+      "statement": "∀ (k L : ℕ), 2 ≤ k → ∀ (hL : 2 ≤ L) (a ρ : ℝ), 0 < a → 0 < ρ → (∀ (cls : SharpLossBarrierAveragingAnyFixedNumberJointly.LabelClass) (ε : ℝ), 0 < ε → Filter.Tendsto (fun (d : ℕ) => (SharpLossBarrierAveragingAnyFixedNumberJointly.haarStackLaw k L (SharpLossBarrierAveragingAnyFixedNumberJointly.blockCount ρ d) d) {F : Fin k × Fin L × Fin (SharpLossBarrierAveragingAnyFixedNumberJointly.blockCount ρ d) → ↥(Matrix.orthogonalGroup (Fin d) ℝ) | ε < |SharpLossBarrierAveragingAnyFixedNumberJointly.minimaxExcess hL cls a F (SharpLossBarrierAveragingAnyFixedNumberJointly.probVectors k) - SharpLossBarrierAveragingAnyFixedNumberJointly.envelope k L ρ|}) Filter.atTop (nhds 0)) ∧ StrictMonoOn (fun (m : ℕ) => SharpLossBarrierAveragingAnyFixedNumberJointly.envelope m L ρ) (Set.Ici 2)",
+      "statement_sha256": "39bc5f67ac9addd68935017f8aa8cc09c7e0b90de3aa9f9934d7c9ec2cc5e970",
+      "statement_typed": "∀ (k L : ℕ), 2 ≤ k → ∀ (hL : 2 ≤ L) (a ρ : ℝ), 0 < a → 0 < ρ → (∀ (cls : SharpLossBarrierAveragingAnyFixedNumberJointly.LabelClass) (ε : ℝ), 0 < ε → Filter.Tendsto (fun (d : ℕ) => (SharpLossBarrierAveragingAnyFixedNumberJointly.haarStackLaw k L (SharpLossBarrierAveragingAnyFixedNumberJointly.blockCount ρ d) d : Set (Fin k × Fin L × Fin (SharpLossBarrierAveragingAnyFixedNumberJointly.blockCount ρ d) → ↥(Matrix.orthogonalGroup (Fin d) ℝ)) → ENNReal) {F : Fin k × Fin L × Fin (SharpLossBarrierAveragingAnyFixedNumberJointly.blockCount ρ d) → ↥(Matrix.orthogonalGroup (Fin d) ℝ) | ε < |SharpLossBarrierAveragingAnyFixedNumberJointly.minimaxExcess hL cls a F (SharpLossBarrierAveragingAnyFixedNumberJointly.probVectors k) - SharpLossBarrierAveragingAnyFixedNumberJointly.envelope k L ρ|}) Filter.atTop (nhds 0)) ∧ StrictMonoOn (fun (m : ℕ) => SharpLossBarrierAveragingAnyFixedNumberJointly.envelope m L ρ) (Set.Ici 2)"
+    },
+    {
+      "name": "SharpLossBarrierAveragingAnyFixedNumberJointly.two_model_limit",
+      "statement": "∀ (L : ℕ) (hL : 2 ≤ L) (a ρ : ℝ), 0 < a → 0 < ρ → (∀ (cls : SharpLossBarrierAveragingAnyFixedNumberJointly.LabelClass) (ε : ℝ), 0 < ε → Filter.Tendsto (fun (d : ℕ) => (SharpLossBarrierAveragingAnyFixedNumberJointly.haarStackLaw 2 L (SharpLossBarrierAveragingAnyFixedNumberJointly.blockCount ρ d) d) {F : Fin 2 × Fin L × Fin (SharpLossBarrierAveragingAnyFixedNumberJointly.blockCount ρ d) → ↥(Matrix.orthogonalGroup (Fin d) ℝ) | ε < |SharpLossBarrierAveragingAnyFixedNumberJointly.minimaxExcess hL cls a F (SharpLossBarrierAveragingAnyFixedNumberJointly.probVectors 2) - SharpLossBarrierAveragingAnyFixedNumberJointly.envelope 2 L ρ|}) Filter.atTop (nhds 0)) ∧ ∀ (r : ℝ), 0 ≤ r → SharpLossBarrierAveragingAnyFixedNumberJointly.rateInv 2 r = (1 + √(1 - Real.exp (-2 * r))) / 2",
+      "statement_sha256": "a3f4673d94e8851d8e6503ec0c83f08cfc8a87eed2da2877d318f0a6148b13b9",
+      "statement_typed": "∀ (L : ℕ) (hL : 2 ≤ L) (a ρ : ℝ), 0 < a → 0 < ρ → (∀ (cls : SharpLossBarrierAveragingAnyFixedNumberJointly.LabelClass) (ε : ℝ), 0 < ε → Filter.Tendsto (fun (d : ℕ) => (SharpLossBarrierAveragingAnyFixedNumberJointly.haarStackLaw 2 L (SharpLossBarrierAveragingAnyFixedNumberJointly.blockCount ρ d) d : Set (Fin 2 × Fin L × Fin (SharpLossBarrierAveragingAnyFixedNumberJointly.blockCount ρ d) → ↥(Matrix.orthogonalGroup (Fin d) ℝ)) → ENNReal) {F : Fin 2 × Fin L × Fin (SharpLossBarrierAveragingAnyFixedNumberJointly.blockCount ρ d) → ↥(Matrix.orthogonalGroup (Fin d) ℝ) | ε < |SharpLossBarrierAveragingAnyFixedNumberJointly.minimaxExcess hL cls a F (SharpLossBarrierAveragingAnyFixedNumberJointly.probVectors 2) - SharpLossBarrierAveragingAnyFixedNumberJointly.envelope 2 L ρ|}) Filter.atTop (nhds 0)) ∧ ∀ (r : ℝ), 0 ≤ r → SharpLossBarrierAveragingAnyFixedNumberJointly.rateInv 2 r = (1 + √(1 - Real.exp (-2 * r))) / 2"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "SharpLossBarrierAveragingAnyFixedNumberJointly.vertex_networks",
+      "statement": "∀ {k L c d : ℕ} (hL : 2 ≤ L) (a : ℝ), 0 < a → 1 ≤ c → ∀ (F : Fin k × Fin L × Fin c → ↥(Matrix.orthogonalGroup (Fin d) ℝ)) (cls : SharpLossBarrierAveragingAnyFixedNumberJointly.LabelClass) (P : Fin k → Fin L → Matrix (Fin c × Fin d) (Fin c × Fin d) ℝ), SharpLossBarrierAveragingAnyFixedNumberJointly.IsLabeling cls P → ∀ (i : Fin k), (SharpLossBarrierAveragingAnyFixedNumberJointly.maskedMap hL (SharpLossBarrierAveragingAnyFixedNumberJointly.frameWeights hL c (SharpLossBarrierAveragingAnyFixedNumberJointly.outputScale a c L) (SharpLossBarrierAveragingAnyFixedNumberJointly.relabeledFrames F P i)) fun (x : Fin L) (x_1 : Fin c × Fin d) => 1) = SharpLossBarrierAveragingAnyFixedNumberJointly.outputScale a c L • 1 ∧ SharpLossBarrierAveragingAnyFixedNumberJointly.risk hL a (SharpLossBarrierAveragingAnyFixedNumberJointly.frameWeights hL c (SharpLossBarrierAveragingAnyFixedNumberJointly.outputScale a c L) (SharpLossBarrierAveragingAnyFixedNumberJointly.relabeledFrames F P i)) = ↑d * (1 - SharpLossBarrierAveragingAnyFixedNumberJointly.outputScale a c L) ∧ (1 ≤ d → SharpLossBarrierAveragingAnyFixedNumberJointly.excess hL a F P (Pi.single i 1) = 0)",
+      "statement_sha256": "2086abf6c340003549ab264cfec0c05a595ecddd94878d493a72331e240e20d8",
+      "statement_typed": "∀ {k L c d : ℕ} (hL : 2 ≤ L) (a : ℝ), 0 < a → 1 ≤ c → ∀ (F : Fin k × Fin L × Fin c → ↥(Matrix.orthogonalGroup (Fin d) ℝ)) (cls : SharpLossBarrierAveragingAnyFixedNumberJointly.LabelClass) (P : Fin k → Fin L → Matrix (Fin c × Fin d) (Fin c × Fin d) ℝ), SharpLossBarrierAveragingAnyFixedNumberJointly.IsLabeling cls P → ∀ (i : Fin k), (SharpLossBarrierAveragingAnyFixedNumberJointly.maskedMap hL (SharpLossBarrierAveragingAnyFixedNumberJointly.frameWeights hL c (SharpLossBarrierAveragingAnyFixedNumberJointly.outputScale a c L) (SharpLossBarrierAveragingAnyFixedNumberJointly.relabeledFrames F P i)) fun (x : Fin L) (x_1 : Fin c × Fin d) => 1) = SharpLossBarrierAveragingAnyFixedNumberJointly.outputScale a c L • 1 ∧ SharpLossBarrierAveragingAnyFixedNumberJointly.risk hL a (SharpLossBarrierAveragingAnyFixedNumberJointly.frameWeights hL c (SharpLossBarrierAveragingAnyFixedNumberJointly.outputScale a c L) (SharpLossBarrierAveragingAnyFixedNumberJointly.relabeledFrames F P i)) = (↑d : ℝ) * (1 - SharpLossBarrierAveragingAnyFixedNumberJointly.outputScale a c L) ∧ (1 ≤ d → SharpLossBarrierAveragingAnyFixedNumberJointly.excess hL a F P (Pi.single i 1) = 0)"
+    }
+  ]
+}

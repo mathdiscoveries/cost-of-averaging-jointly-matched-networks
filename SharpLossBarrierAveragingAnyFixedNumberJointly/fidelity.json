@@ -1,0 +1,674 @@
+{
+  "schema_version": 2,
+  "discipline": "stat-ml",
+  "sources_sha256": "6153b90fe4d1d1f044d7092f4fd8b85f975057f55f1d792ecb897aaaf4efff86",
+  "scope": {
+    "axiom_reports": 597,
+    "specification_definitions": 30,
+    "compared_theorems": 8,
+    "supporting": 589,
+    "note": "SharpLossBarrierAveragingAnyFixedNumberJointly/Verify.lean runs #print axioms on 597 declarations: the 8 library theorems that prove the statements compared in Challenge.lean and 589 other theorems and lemmas. Verify.lean queries no other declaration, and a program wrote these counts from Lean's own list after the audit."
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "is_main": true,
+      "informal_statement": "For any fixed number of random linear networks making identical\npredictions, we determine the smallest possible peak in loss when averaging their weights after\nrelabeling hidden units. One set of labels must work for every choice of averaging weights. The limit\nis the least average loss obtained by dividing a width budget among input directions, and it strictly\nincreases with the number of networks. [Theorem context: For k, L >= 2 and a, rho > 0, and for ordinary and for signed relabelings, the barrier min_P max_p E(P,p) over all probability vectors p tends to C_{k,L}(rho) in probability as d tends to infinity. For fixed L and rho the limit is strictly increasing in the number of networks k >= 2.]",
+      "lean_theorem": "SharpLossBarrierAveragingAnyFixedNumberJointly.simplex_matching_limit",
+      "lean_statement_sha256": "39bc5f67ac9addd68935017f8aa8cc09c7e0b90de3aa9f9934d7c9ec2cc5e970",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "For fixed k,L ≥ 2 and a,ρ > 0 the first conjunct sends every positive deviation tail to zero under the product Haar law for each class. The same labeling lies outside the supremum over the simplex. The limit is the infimum over finite mixtures of mean rate at most ρ. The second conjunct gives strict growth. The common prediction and the vertex baseline are justified by vertex_networks.",
+      "nonvacuous_witness": "SharpLossBarrierAveragingAnyFixedNumberJointly.Sanity.simplex_matching_limit_nonvacuous"
+    },
+    {
+      "id": "C2",
+      "is_main": true,
+      "informal_statement": "There are constants K < ∞ and d_0 depending only on k, L, a, ρ such\nthat for every d ≥ d_0, with probability at least 1 - e^{-d^3} over the frames, both classes\nsimultaneously satisfy |Δ_{d,k}^⋆ - C_{k,L}(ρ)| ≤ K √(log d / d). The same estimate holds if the maximum\nuses only p = (1/k, …, 1/k). [Theorem context: For k, L >= 2 and a, rho > 0 there are K, epsilon > 0 and d_0 such that for each d >= d_0 one event of probability at least 1 - exp(-d^3) has the following properties for both classes of relabelings. The barrier over all probability vectors, and the one for the uniform average alone, are within K sqrt(log d/d) of C_{k,L}(rho). In each hidden layer the set of joint Gram matrices of relabeled networks is within the same Hausdorff distance, in operator norm, of the set of positive definite matrices S with identity diagonal blocks and -log det S_A <= 2d(|A|-1) rho for every set A of at least two networks. If k >= 3, the barrier over averages of at most two networks, and the one for the three midpoints among the first three networks, are at least C_{2,L}(rho) + epsilon.]",
+      "lean_theorem": "SharpLossBarrierAveragingAnyFixedNumberJointly.joint_matching_event",
+      "lean_statement_sha256": "c0451e507ae3d9f2d0fcc17aea062d36f8c12dc7c47a452d2dd14422feb72656",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "K and d₀ precede the dimension. A single measurable event of mass at least 1 − exp(−d³) precedes the stacks and label classes. Its first two bounds use the same real K and √(log d/d) for the full simplex and for the uniform singleton. These are separate minimizations.",
+      "nonvacuous_witness": "SharpLossBarrierAveragingAnyFixedNumberJointly.Sanity.joint_matching_event_nonvacuous"
+    },
+    {
+      "id": "C3",
+      "is_main": true,
+      "informal_statement": "In particular the limit in probability for two models is\nC_{2,L}(ρ), with J_2^{-1}(r) = (1 + √(1 - e^{-2r}))/2.",
+      "lean_theorem": "SharpLossBarrierAveragingAnyFixedNumberJointly.two_model_limit",
+      "lean_statement_sha256": "a3f4673d94e8851d8e6503ec0c83f08cfc8a87eed2da2877d318f0a6148b13b9",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "The first conjunct specializes the tail limit to k = 2 in either class. The second gives the stated plus branch for every nonnegative rate, including the endpoint r = 0.",
+      "nonvacuous_witness": "SharpLossBarrierAveragingAnyFixedNumberJointly.Sanity.two_model_limit_nonvacuous"
+    },
+    {
+      "id": "C4",
+      "is_main": true,
+      "informal_statement": "For fixed L, ρ the limit is strictly increasing in k. [Theorem context: For k, L >= 2 and a, rho > 0, and for ordinary and for signed relabelings, the barrier min_P max_p E(P,p) over all probability vectors p tends to C_{k,L}(rho) in probability as d tends to infinity. For fixed L and rho the limit is strictly increasing in the number of networks k >= 2.]",
+      "lean_theorem": "SharpLossBarrierAveragingAnyFixedNumberJointly.simplex_matching_limit",
+      "lean_statement_sha256": "39bc5f67ac9addd68935017f8aa8cc09c7e0b90de3aa9f9934d7c9ec2cc5e970",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "StrictMonoOn on the natural interval starting at 2 compares all m < m′ there with L and ρ fixed. The convergence conjunct identifies each value as the corresponding limiting barrier.",
+      "nonvacuous_witness": "SharpLossBarrierAveragingAnyFixedNumberJointly.Sanity.simplex_matching_limit_nonvacuous"
+    },
+    {
+      "id": "C5",
+      "is_main": true,
+      "informal_statement": "\"For L < L_*(k), C_{k,L} = h_{k,L} everywhere. For L ≥ L_*(k),\nwriting h = h_{k,L}, there is a unique pair 0 < r_- < r_+ < ∞ such that\nh'(r_-) = h'(r_+) = (h(r_+) - h(r_-))/(r_+ - r_-). On (r_-, r_+), C_{k,L} equals the chord joining the\nindicated points and is strictly below h. Elsewhere it equals h.\" The threshold depth L_*(k) is 7, 5, 4\nfor k = 2, 3, 4, it is 3 for k from 5 through 11, and it is 2 for k ≥ 12.",
+      "lean_theorem": "SharpLossBarrierAveragingAnyFixedNumberJointly.envelope_shape",
+      "lean_statement_sha256": "f1d83850bea245d7e60c0cd94a1a880a98ebb701d1216bbdab051e76c548686d",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "thresholdDepth implements 7, 5, 4, 3 and 2 on the indicated ranges. Below threshold the equality covers x ≥ 0. At threshold and above, both derivatives equal the secant slope and every ordered positive pair satisfying these derivative conditions coincides with the exhibited pair. The strict inequality holds inside the open chord and equality holds on its complement in the domain.",
+      "nonvacuous_witness": "SharpLossBarrierAveragingAnyFixedNumberJointly.Sanity.envelope_shape_nonvacuous"
+    },
+    {
+      "id": "C6",
+      "is_main": true,
+      "informal_statement": "For every k ≥ 3 there is a constant ε > 0 depending only on\nthe fixed parameters such that, on the same event for all sufficiently large d, both classes satisfy\nΓ_{d,k}^⋆ ≥ C_{2,L}(ρ) + ε. This bound also holds when only the three pairwise midpoints among the first\nthree networks are tested. [Theorem context: For k, L >= 2 and a, rho > 0 there are K, epsilon > 0 and d_0 such that for each d >= d_0 one event of probability at least 1 - exp(-d^3) has the following properties for both classes of relabelings. The barrier over all probability vectors, and the one for the uniform average alone, are within K sqrt(log d/d) of C_{k,L}(rho). In each hidden layer the set of joint Gram matrices of relabeled networks is within the same Hausdorff distance, in operator norm, of the set of positive definite matrices S with identity diagonal blocks and -log det S_A <= 2d(|A|-1) rho for every set A of at least two networks. If k >= 3, the barrier over averages of at most two networks, and the one for the three midpoints among the first three networks, are at least C_{2,L}(rho) + epsilon.]",
+      "lean_theorem": "SharpLossBarrierAveragingAnyFixedNumberJointly.joint_matching_event",
+      "lean_statement_sha256": "c0451e507ae3d9f2d0fcc17aea062d36f8c12dc7c47a452d2dd14422feb72656",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "For k ≥ 3 the last implication bounds both minimax values below by envelope 2 L ρ plus one positive ε chosen before d. The support predicate includes vertices, and the other test set is exactly the midpoints of 01, 02 and 12. Both bounds hold on the event of the first three conjuncts for each class.",
+      "nonvacuous_witness": "SharpLossBarrierAveragingAnyFixedNumberJointly.Sanity.joint_matching_event_nonvacuous"
+    },
+    {
+      "id": "C7",
+      "is_main": true,
+      "informal_statement": "With the same constants and on the same event,\nmax_{j,⋆} d_H(M_j^⋆, S_{d,k}(ρ)) ≤ K √(log d / d). [Theorem context: For k, L >= 2 and a, rho > 0 there are K, epsilon > 0 and d_0 such that for each d >= d_0 one event of probability at least 1 - exp(-d^3) has the following properties for both classes of relabelings. The barrier over all probability vectors, and the one for the uniform average alone, are within K sqrt(log d/d) of C_{k,L}(rho). In each hidden layer the set of joint Gram matrices of relabeled networks is within the same Hausdorff distance, in operator norm, of the set of positive definite matrices S with identity diagonal blocks and -log det S_A <= 2d(|A|-1) rho for every set A of at least two networks. If k >= 3, the barrier over averages of at most two networks, and the one for the three midpoints among the first three networks, are at least C_{2,L}(rho) + epsilon.]",
+      "lean_theorem": "SharpLossBarrierAveragingAnyFixedNumberJointly.joint_matching_event",
+      "lean_statement_sha256": "c0451e507ae3d9f2d0fcc17aea062d36f8c12dc7c47a452d2dd14422feb72656",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "The third bound holds for each layer and both classes on the same event with the same K. These finite universal quantifiers give the maximum. gramDist uses the Euclidean operator norm and both directed distances. The finite bound uses the positive multiplier constructed in Main, and gramRegion tests every required principal block set.",
+      "nonvacuous_witness": "SharpLossBarrierAveragingAnyFixedNumberJointly.Sanity.joint_matching_event_nonvacuous"
+    },
+    {
+      "id": "C8",
+      "is_main": true,
+      "informal_statement": "Define the increasing bijection J_k : [1/k, 1) → [0, ∞)",
+      "lean_theorem": "SharpLossBarrierAveragingAnyFixedNumberJointly.rate_bijective",
+      "lean_statement_sha256": "28eb02bbb3c84c85cdab5643711e8fcb4a8bd4a6596d7751f180bb9f708b2e95",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "StrictMonoOn and Set.BijOn use the same interval [1/k,1) for k ≥ 2. The latter gives image in and surjectivity onto [0,∞) as well as injectivity.",
+      "nonvacuous_witness": "SharpLossBarrierAveragingAnyFixedNumberJointly.Sanity.rate_bijective_nonvacuous"
+    },
+    {
+      "id": "C9",
+      "is_main": true,
+      "informal_statement": "Each vertex network has unmasked product g I_d and loss d(1-g).",
+      "lean_theorem": "SharpLossBarrierAveragingAnyFixedNumberJointly.vertex_networks",
+      "lean_statement_sha256": "2086abf6c340003549ab264cfec0c05a595ecddd94878d493a72331e240e20d8",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "For arbitrary stacks, legal labels of either class and each model, all-one masks give g times the identity and the independent mask integral gives d(1−g) under L ≥ 2, a > 0 and c ≥ 1. The normalized excess at that vertex is also zero for d ≥ 1.",
+      "nonvacuous_witness": "SharpLossBarrierAveragingAnyFixedNumberJointly.Sanity.vertex_networks_nonvacuous"
+    },
+    {
+      "id": "C10",
+      "is_main": true,
+      "informal_statement": "\"Δ_{d,k}^⋆ = min_P max_{p ∈ Π_k} E(P, p)\", and \"Define Γ_{d,k}^⋆ by\nthe same minimum and maximum with p restricted to have at most two nonzero entries.\"",
+      "lean_theorem": "SharpLossBarrierAveragingAnyFixedNumberJointly.minimax_attained",
+      "lean_statement_sha256": "2a7b84b6b7e22b80e0749bc99bc1dbe94b9e8205ed85b3580506b189ff5c3e21",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "For each compact nonempty T the proof maximizes the continuous coefficient loss for each labeling, then minimizes over a finite nonempty set of labelings. The result exhibits an attaining pair and a comparison point for every competing labeling. Both specified sets are compact. Nonemptiness is supplied for k ≥ 3, and at k = 2 the uniform vector belongs to both by taking the two support indices 0 and 1.",
+      "nonvacuous_witness": "SharpLossBarrierAveragingAnyFixedNumberJointly.Sanity.minimax_attained_nonvacuous"
+    },
+    {
+      "id": "C11",
+      "is_main": false,
+      "informal_statement": "For every natural number d, the group O(d) of real orthogonal\nd × d matrices is compact.",
+      "lean_theorem": "SharpLossBarrierAveragingAnyFixedNumberJointly.isCompact_univ_orthogonalGroup",
+      "lean_statement_sha256": "3e20656a4afc751c07d7770b5890c7f7200c109bd1a0d7edf243c854509f1d10",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "The type annotation on Set.univ in Challenge and Defs fixes the real orthogonal group on Fin d. Its defining equation is closed, and every entry lies in the compact interval [−1,1]. Compactness transfers to the subtype for every natural d."
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "declaration": "SharpLossBarrierAveragingAnyFixedNumberJointly.Weights",
+      "kind": "nat_truncating_sub",
+      "justification": "The middle family is indexed by Fin (L−1) with truncated subtraction. For the stated L ≥ 2 its length is the number of transitions."
+    },
+    {
+      "declaration": "SharpLossBarrierAveragingAnyFixedNumberJointly.Weights.mk",
+      "kind": "nat_truncating_sub",
+      "justification": "The constructor takes precisely the middle family indexed by the predecessor of L. The length is exact at L ≥ 2 and may be zero outside that range."
+    },
+    {
+      "declaration": "SharpLossBarrierAveragingAnyFixedNumberJointly.Weights.mk.inj",
+      "kind": "nat_truncating_sub",
+      "justification": "Constructor injectivity compares fields with the same Fin (L−1) index. With L ≥ 2 no index is lost through truncation."
+    },
+    {
+      "declaration": "SharpLossBarrierAveragingAnyFixedNumberJointly.Weights.mk.injEq",
+      "kind": "nat_truncating_sub",
+      "justification": "The equality characterization inherits the same middle index from both arguments. For L ≥ 2 subtraction gives the ordinary predecessor."
+    },
+    {
+      "declaration": "SharpLossBarrierAveragingAnyFixedNumberJointly.Weights.rec",
+      "kind": "nat_truncating_sub",
+      "justification": "The eliminator receives the middle field at its original length L−1, which is at least one for all network depths under consideration."
+    },
+    {
+      "declaration": "SharpLossBarrierAveragingAnyFixedNumberJointly.averageWeights",
+      "kind": "nat_truncating_sub",
+      "justification": "The sum is taken separately at every index of the existing middle family. For L ≥ 2 this covers every adjacent pair."
+    },
+    {
+      "declaration": "SharpLossBarrierAveragingAnyFixedNumberJointly.cost",
+      "kind": "nat_truncating_sub",
+      "justification": "The base of the square is a difference of reals since rateInv is real valued."
+    },
+    {
+      "declaration": "SharpLossBarrierAveragingAnyFixedNumberJointly.envelope",
+      "kind": "junk_value_api",
+      "justification": "For x ≥ 0 a single rate zero of weight one is feasible. Every admissible weighted sum of squares is nonnegative, so the infimum has both nonemptiness and a lower bound."
+    },
+    {
+      "declaration": "SharpLossBarrierAveragingAnyFixedNumberJointly.envelope_shape",
+      "kind": "division_operator",
+      "justification": "Both the exhibited pair and each competing pair have strictly ordered real endpoints, so each secant denominator is positive."
+    },
+    {
+      "declaration": "SharpLossBarrierAveragingAnyFixedNumberJointly.envelope_shape",
+      "kind": "nat_truncating_sub",
+      "justification": "The endpoints, function values and interpolation arguments are real. The subtractions in the slopes and chord preserve signs."
+    },
+    {
+      "declaration": "SharpLossBarrierAveragingAnyFixedNumberJointly.excess",
+      "kind": "division_operator",
+      "justification": "Division is by the real cast of d. The model has d ≥ 2, and the normalized vertex assertion requires d ≥ 1. The general attainment result permits the totalized value at d = 0."
+    },
+    {
+      "declaration": "SharpLossBarrierAveragingAnyFixedNumberJointly.excess",
+      "kind": "nat_truncating_sub",
+      "justification": "Both the subtraction of the vertex risk and the difference 1−g take place in ℝ."
+    },
+    {
+      "declaration": "SharpLossBarrierAveragingAnyFixedNumberJointly.firstMidpoints",
+      "kind": "division_operator",
+      "justification": "Each selected entry is one divided by the nonzero real number two."
+    },
+    {
+      "declaration": "SharpLossBarrierAveragingAnyFixedNumberJointly.frameWeights",
+      "kind": "division_operator",
+      "justification": "The reciprocal and final quotient use c. The exponential ceiling is at least one and vertex_networks separately requires c ≥ 1. At c = 0 the general formula assigns zero to both factors."
+    },
+    {
+      "declaration": "SharpLossBarrierAveragingAnyFixedNumberJointly.frameWeights",
+      "kind": "nat_truncating_sub",
+      "justification": "The proof of 2 ≤ L validates the last index L−1 and the Fin (L−1) bounds validate both adjacent indices."
+    },
+    {
+      "declaration": "SharpLossBarrierAveragingAnyFixedNumberJointly.gramRegion",
+      "kind": "division_operator",
+      "justification": "The denominator is twice the real cast of the block dimension, positive for d ≥ 2 in the model."
+    },
+    {
+      "declaration": "SharpLossBarrierAveragingAnyFixedNumberJointly.gramRegion",
+      "kind": "junk_value_api",
+      "justification": "Positive definiteness passes to the principal submatrix because its block-coordinate inclusion is injective. Its determinant is strictly positive before the logarithm."
+    },
+    {
+      "declaration": "SharpLossBarrierAveragingAnyFixedNumberJointly.gramRegion",
+      "kind": "nat_truncating_sub",
+      "justification": "The cardinality is cast to ℝ before subtracting one. The constraint also has an explicit lower bound of two on the cardinality."
+    },
+    {
+      "declaration": "SharpLossBarrierAveragingAnyFixedNumberJointly.joint_matching_event",
+      "kind": "division_operator",
+      "justification": "The uniform vector uses k ≥ 2. The error term divides by d in an eventual bound where the cutoff can be increased to d ≥ 2."
+    },
+    {
+      "declaration": "SharpLossBarrierAveragingAnyFixedNumberJointly.joint_matching_event",
+      "kind": "junk_value_api",
+      "justification": "Main takes d sufficiently large for log d ≥ 1 and d ≥ 1. The square root then has a nonnegative real argument."
+    },
+    {
+      "declaration": "SharpLossBarrierAveragingAnyFixedNumberJointly.joint_matching_event",
+      "kind": "nat_truncating_sub",
+      "justification": "The mass lower bound subtracts a real exponential from one before conversion to ENNReal. The loss differences are also real."
+    },
+    {
+      "declaration": "SharpLossBarrierAveragingAnyFixedNumberJointly.maskLaw",
+      "kind": "division_operator",
+      "justification": "At a > 0 the common denominator 1+a is positive and both real ratios are nonnegative with sum one, so ofReal preserves these probabilities."
+    },
+    {
+      "declaration": "SharpLossBarrierAveragingAnyFixedNumberJointly.maskedMap",
+      "kind": "nat_truncating_sub",
+      "justification": "The supplied bound 2 ≤ L ensures L−1 selects the last hidden layer, including index one when L = 2."
+    },
+    {
+      "declaration": "SharpLossBarrierAveragingAnyFixedNumberJointly.matchedGrams",
+      "kind": "division_operator",
+      "justification": "one_le_blockCount ensures that c is nonzero for the frame law in the joint estimate, so the block normalization divides by a positive real."
+    },
+    {
+      "declaration": "SharpLossBarrierAveragingAnyFixedNumberJointly.minimaxExcess",
+      "kind": "junk_value_api",
+      "justification": "Identity labels are feasible and labelings_finite bounds the choices. For compact nonempty T the image under continuous_excess has a maximum for each labeling, and minimax_attained realizes the outer minimum."
+    },
+    {
+      "declaration": "SharpLossBarrierAveragingAnyFixedNumberJointly.minimax_attained",
+      "kind": "division_operator",
+      "justification": "The singleton vector uses a nonzero k in the model. At k = 0 the corresponding function has empty domain, and compactness of a singleton requires no division identity."
+    },
+    {
+      "declaration": "SharpLossBarrierAveragingAnyFixedNumberJointly.outputScale",
+      "kind": "division_operator",
+      "justification": "The scale denominator c+a is positive under a > 0 for all natural c. The unrestricted definition also returns a value when it vanishes."
+    },
+    {
+      "declaration": "SharpLossBarrierAveragingAnyFixedNumberJointly.rate",
+      "kind": "division_operator",
+      "justification": "Both real denominators k−1 and 2(k−1) are positive under k ≥ 2."
+    },
+    {
+      "declaration": "SharpLossBarrierAveragingAnyFixedNumberJointly.rate",
+      "kind": "junk_value_api",
+      "justification": "For 1/k ≤ u < 1 and k ≥ 2 one has ku ≥ 1 and k(1−u)/(k−1) > 0. Neither logarithm uses a zero or negative argument."
+    },
+    {
+      "declaration": "SharpLossBarrierAveragingAnyFixedNumberJointly.rate",
+      "kind": "nat_truncating_sub",
+      "justification": "The expressions k−1 and 1−u are real differences, as seen in the typed rate expression."
+    },
+    {
+      "declaration": "SharpLossBarrierAveragingAnyFixedNumberJointly.rateInv",
+      "kind": "division_operator",
+      "justification": "The search interval begins at 1/k with k ≥ 2 in the results. On r ≥ 0 rate_bijective and rate_rateInv ensure a genuine preimage in that interval."
+    },
+    {
+      "declaration": "SharpLossBarrierAveragingAnyFixedNumberJointly.rate_bijective",
+      "kind": "division_operator",
+      "justification": "The theorem assumes 2 ≤ k, so its interval starts at a well-defined reciprocal strictly below one."
+    },
+    {
+      "declaration": "SharpLossBarrierAveragingAnyFixedNumberJointly.risk",
+      "kind": "junk_value_api",
+      "justification": "For a > 0 the mask product has finite support and finite mass. integrable_masks ensures the real integrand is integrable, excluding the default integral for nonintegrable functions."
+    },
+    {
+      "declaration": "SharpLossBarrierAveragingAnyFixedNumberJointly.risk",
+      "kind": "nat_truncating_sub",
+      "justification": "The residual is matrix subtraction over ℝ, with the square identity as the subtrahend."
+    },
+    {
+      "declaration": "SharpLossBarrierAveragingAnyFixedNumberJointly.simplex_matching_limit",
+      "kind": "nat_truncating_sub",
+      "justification": "The tail takes the absolute value of the real difference between the minimax and envelope values."
+    },
+    {
+      "declaration": "SharpLossBarrierAveragingAnyFixedNumberJointly.two_model_limit",
+      "kind": "division_operator",
+      "justification": "The inverse expression divides by the real number two, which is nonzero."
+    },
+    {
+      "declaration": "SharpLossBarrierAveragingAnyFixedNumberJointly.two_model_limit",
+      "kind": "junk_value_api",
+      "justification": "For r ≥ 0 the exponential of −2r lies in (0,1], so the square root is defined on its ordinary nonnegative domain."
+    },
+    {
+      "declaration": "SharpLossBarrierAveragingAnyFixedNumberJointly.two_model_limit",
+      "kind": "nat_truncating_sub",
+      "justification": "Both the deviation inside the absolute value and the radicand use real subtraction."
+    },
+    {
+      "declaration": "SharpLossBarrierAveragingAnyFixedNumberJointly.vertex_networks",
+      "kind": "nat_truncating_sub",
+      "justification": "The factor 1−outputScale is a difference in ℝ multiplied by the real cast of d."
+    }
+  ],
+  "domain_model_checks": [
+    {
+      "decl": "SharpLossBarrierAveragingAnyFixedNumberJointly.haarOrthogonal",
+      "discipline": "stat-ml",
+      "canonical_reference": "Folland, A Course in Abstract Harmonic Analysis, CRC Press, Chapter 2, Haar measure. This work, random frame definition, Haar-uniform real orthogonal blocks.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The measure is Haar measure on the full real orthogonal group indexed by Fin d. Its normalization set is the compact whole group with nonempty interior."
+    },
+    {
+      "decl": "SharpLossBarrierAveragingAnyFixedNumberJointly.haarStackLaw",
+      "discipline": "stat-ml",
+      "canonical_reference": "Kallenberg, Foundations of Modern Probability, Springer, product measures and independence. This work, random frame definition, independence of all kLc blocks.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The product measure assigns the same haarOrthogonal d factor to each triple of model, layer and block indices."
+    },
+    {
+      "decl": "SharpLossBarrierAveragingAnyFixedNumberJointly.blockCount",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work. This work, opening definition of c.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The natural ceiling is taken after evaluating exp(ρd) in ℝ. The formula accepts any real ρ and natural d."
+    },
+    {
+      "decl": "SharpLossBarrierAveragingAnyFixedNumberJointly.frame",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work. This work, definition of the stacked frame Fⱼⁱ.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Entry ((b,r),s) is entry (r,s) of the orthogonal matrix at (i,j,b). The row type is the product of the block and row index types."
+    },
+    {
+      "decl": "SharpLossBarrierAveragingAnyFixedNumberJointly.LabelClass",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work. This work, relabeling definition, the + and ± alternatives.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The inductive type has the two constructors ordinary and signed."
+    },
+    {
+      "decl": "SharpLossBarrierAveragingAnyFixedNumberJointly.labelMatrices",
+      "discipline": "stat-ml",
+      "canonical_reference": "Horn and Johnson, Matrix Analysis, Cambridge University Press, permutation matrices, and Björner and Brenti, Combinatorics of Coxeter Groups, Springer, §8.1, signed permutations. This work, relabeling definition, ordinary and signed permutation matrices.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The ordinary branch takes permutation matrices of all bijections of the finite index type. The signed branch requires exactly one nonzero per row and column and allows entries 0, 1 and −1."
+    },
+    {
+      "decl": "SharpLossBarrierAveragingAnyFixedNumberJointly.IsLabeling",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work. This work, relabeling definition, choice of Pⱼⁱ with the first model fixed.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Each model and layer must receive a matrix in the selected class. Every model index whose natural value is zero has the identity at every layer."
+    },
+    {
+      "decl": "SharpLossBarrierAveragingAnyFixedNumberJointly.relabeledFrames",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work. This work, relabeling definition, Hⱼⁱ = PⱼⁱFⱼⁱ.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The supplied matrix at (i,j) left multiplies the stacked frame at (i,j). There is no membership hypothesis on P."
+    },
+    {
+      "decl": "SharpLossBarrierAveragingAnyFixedNumberJointly.Weights",
+      "discipline": "stat-ml",
+      "canonical_reference": "Goodfellow, Bengio and Courville, Deep Learning, MIT Press, Chapter 6, feedforward networks. This work, linear network definition, dimensions and weight tuple.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The input and output matrices connect Fin d to n and n to Fin d. The middle matrices are square on n and indexed by Fin (L−1), with natural subtraction truncated at zero. The structure has no bias fields."
+    },
+    {
+      "decl": "SharpLossBarrierAveragingAnyFixedNumberJointly.outputScale",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work. This work, opening definition of g.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The real quotient c/(c+a) is raised to the natural power L. No condition on a or c is imposed and a zero denominator gives a zero base."
+    },
+    {
+      "decl": "SharpLossBarrierAveragingAnyFixedNumberJointly.frameWeights",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work. This work, weight construction W(H).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "With 2 ≤ L the first matrix is the first frame. Each middle matrix is the next frame times the preceding transpose scaled by c⁻¹. The last is the last transpose scaled by g/c. The scale g is supplied, and both scaling factors are zero for c = 0."
+    },
+    {
+      "decl": "SharpLossBarrierAveragingAnyFixedNumberJointly.averageWeights",
+      "discipline": "stat-ml",
+      "canonical_reference": "Boyd and Vandenberghe, Convex Optimization, Cambridge University Press, Chapter 2, linear and convex combinations. This work, coefficient definition, separate sums at every weight matrix.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The same real coefficients p weight the first, each middle and the last matrix separately. The coefficients are unrestricted."
+    },
+    {
+      "decl": "SharpLossBarrierAveragingAnyFixedNumberJointly.hiddenMap",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work. This work, prefix of the masked product in the definition of R(W).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "At index zero the diagonal of the first mask multiplies the first weight on the left. For j+1 < L the recursion applies middle weight j to the preceding map and then applies diagonal mask j+1."
+    },
+    {
+      "decl": "SharpLossBarrierAveragingAnyFixedNumberJointly.maskedMap",
+      "discipline": "stat-ml",
+      "canonical_reference": "Mianjy and Arora, On Dropout and Nuclear Norm Regularization, arXiv:1905.11887, deep linear networks with dropout. This work, network loss definition, full product inside R(W).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "With 2 ≤ L the last weight multiplies the hidden map at index L−1 on the left. D supplies all mask entries without a distributional hypothesis."
+    },
+    {
+      "decl": "SharpLossBarrierAveragingAnyFixedNumberJointly.frobSq",
+      "discipline": "stat-ml",
+      "canonical_reference": "Horn and Johnson, Matrix Analysis, Cambridge University Press, Chapter 5, matrix norms. This work, network loss definition, squared Frobenius norm.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The sum over both finite index types squares each real matrix entry, giving the squared Frobenius norm."
+    },
+    {
+      "decl": "SharpLossBarrierAveragingAnyFixedNumberJointly.maskLaw",
+      "discipline": "stat-ml",
+      "canonical_reference": "Mianjy and Arora, On Dropout and Nuclear Norm Regularization, arXiv:1905.11887, deep linear networks with dropout. This work, law of a single diagonal mask entry following R(W).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "For unrestricted real a the measure adds Dirac masses at 1+a and zero with weights ofReal(1/(1+a)) and ofReal(a/(1+a)). Negative weights become zero and both quotients are zero at a = −1."
+    },
+    {
+      "decl": "SharpLossBarrierAveragingAnyFixedNumberJointly.risk",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work for this target and loss. For the dropout model see Mianjy and Arora, On Dropout and Nuclear Norm Regularization, arXiv:1905.11887, deep linear networks with dropout. This work, definition of R(W) for the identity target.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Given 2 ≤ L, this integrates the squared Frobenius residual of the masked map from the identity. A product over layers of products over units uses maskLaw a throughout. There is no bound on a in the definition."
+    },
+    {
+      "decl": "SharpLossBarrierAveragingAnyFixedNumberJointly.excess",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work. This work, normalized excess E(P,p).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "With 2 ≤ L this evaluates risk on the coefficient sum of networks built from the relabeled frames, subtracts d times one minus the output scale, and divides by d. It imposes no feasibility conditions on P or p and returns zero for d = 0."
+    },
+    {
+      "decl": "SharpLossBarrierAveragingAnyFixedNumberJointly.probVectors",
+      "discipline": "stat-ml",
+      "canonical_reference": "Boyd and Vandenberghe, Convex Optimization, Cambridge University Press, Chapter 2, probability simplex. This work, coefficient definition of Πₖ.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The real coordinates on Fin k are nonnegative and sum to one. This forces each to be at most one and makes the set empty at k = 0."
+    },
+    {
+      "decl": "SharpLossBarrierAveragingAnyFixedNumberJointly.minimaxExcess",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work. This work, barrier definitions Δ and Γ with one labeling throughout the maximum.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "For 2 ≤ L the real infimum ranges over values of legal labelings. Each value is the real supremum of the image of T under excess with that labeling fixed. T is arbitrary, so attainment is not part of this definition."
+    },
+    {
+      "decl": "SharpLossBarrierAveragingAnyFixedNumberJointly.pairPoints",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work. This work, definition of Γ via coefficient support.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "A probability vector must vanish outside two existentially chosen indices. The indices may coincide, so support of size one is allowed."
+    },
+    {
+      "decl": "SharpLossBarrierAveragingAnyFixedNumberJointly.firstMidpoints",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work. This work, theorem on simultaneous pairwise interpolation, three midpoint tests.",
+      "restrictions": [],
+      "stated_in": [
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "Two single-coordinate functions of value 1/2 are added at indices i < l with the natural value of l below three. The indices also belong to Fin k, with no lower bound on k assumed."
+    },
+    {
+      "decl": "SharpLossBarrierAveragingAnyFixedNumberJointly.rate",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work. This work, limiting cost definition, formula for Jₖ.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The real function divides the negative of log(ku) + (k−1)log(k(1−u)/(k−1)) by 2(k−1). Subtractions are real. It uses total real division and logarithm without interval hypotheses on u or a lower bound on k."
+    },
+    {
+      "decl": "SharpLossBarrierAveragingAnyFixedNumberJointly.rateInv",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work. This work, limiting cost definition, inverse of Jₖ in hₖ,ₗ.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Function.invFunOn selects a preimage of r under rate k on [1/k,1) when available. The expression allows any k and r and leaves a fallback value when there is no such preimage."
+    },
+    {
+      "decl": "SharpLossBarrierAveragingAnyFixedNumberJointly.cost",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work. This work, limiting cost definition, formula for hₖ,ₗ.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The square applies to the entire difference between one and the Lth power of rateInv k r. There is no restriction on r."
+    },
+    {
+      "decl": "SharpLossBarrierAveragingAnyFixedNumberJointly.envelope",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work. This work, limiting cost definition, finite mixture formula for Cₖ,ₗ.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The real infimum ranges over finite lists of length at least one, nonnegative rates and weights, weight sum one and weighted mean rate at most x. The objective is the weighted sum of costs. For x < 0 the feasible set is empty and the real infimum is zero."
+    },
+    {
+      "decl": "SharpLossBarrierAveragingAnyFixedNumberJointly.thresholdDepth",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work. This work, theorem on when unequal allocations help, threshold depth table.",
+      "restrictions": [],
+      "stated_in": [
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "The branches for k = 2, 3 and 4 return 7, 5 and 4 respectively. The remaining k ≤ 11 return 3, including 0 and 1. All larger k return 2."
+    },
+    {
+      "decl": "SharpLossBarrierAveragingAnyFixedNumberJointly.matchedGrams",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work. This work, joint matching theorem, definition of the layer set Mⱼ.",
+      "restrictions": [],
+      "stated_in": [
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "Each member uses one legal labeling. Its (i,l) block is the transpose of the relabeled frame for i times the relabeled frame for l at layer j, divided entrywise by c. The quotient is zero at c = 0."
+    },
+    {
+      "decl": "SharpLossBarrierAveragingAnyFixedNumberJointly.gramRegion",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work. This work, joint matching theorem, determinant region S_{d,k}(ρ).",
+      "restrictions": [],
+      "stated_in": [
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "Real positive definiteness includes symmetry. Each diagonal block is the identity. Every model subset A of size at least two uses the same principal inclusion on both axes and bounds −log det(S_A)/(2d) by (|A|−1)ρ. The quotient is zero at d = 0 and ρ is unrestricted."
+    },
+    {
+      "decl": "SharpLossBarrierAveragingAnyFixedNumberJointly.gramDist",
+      "discipline": "stat-ml",
+      "canonical_reference": "Burago, Burago and Ivanov, A Course in Metric Geometry, American Mathematical Society, §7.3, Hausdorff distance. For the operator norm see Horn and Johnson, Matrix Analysis, Cambridge University Press, Chapter 5. This work, joint matching theorem, definition of d_H.",
+      "restrictions": [],
+      "stated_in": [
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "Metric.hausdorffEDist is taken on sets of square real matrices with the Euclidean operator norm in scope. The result is an extended nonnegative real and both set arguments may be empty."
+    }
+  ]
+}

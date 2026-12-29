@@ -1,0 +1,120 @@
+{
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "0000-0001-6221-9014"
+    }
+  ],
+  "title": "Limiting minimax excess loss per dimension under inverted dropout for averaging calibrated independent Haar-stack linear networks of fixed depth and exponential width",
+  "description": "Fix integers k,L>=2 and a,rho>0. Each of k linear networks has L hidden layers, each stacking c=ceil(exp(rho d)) Haar orthogonal d by d blocks. All kLc draws are independent. For relabeled stacks H_j the weights are H_1, H_j H_(j-1)^T/c for 2<=j<=L, and g H_L^T/c with g=(c/(c+a))^L. Let R be expected squared Frobenius error from the identity under independent inverted dropout of variance a. For ordinary or signed permutations, fix the first network's labels in every layer. Minimize over shared labelings the maximum of (R-d(1-g))/d over convex weight averages. The minimum tends in probability to C_{k,L}(rho) as d tends to infinity. This limit increases strictly with k. For each sufficiently large d, with probability at least 1-exp(-d^3), the error is at most K sqrt(log d/d) and, for k>=3, every such shared labeling incurs a fixed positive gap above the two-network limit at some midpoint among the first three networks. Lean 4 proves these statements without extra hypotheses. The theorem says nothing about trained or nonlinear networks. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/cost-of-averaging-jointly-matched-networks",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "Lean 4",
+    "formalized mathematics",
+    "theorem proving",
+    "linear mode connectivity",
+    "model averaging",
+    "permutation symmetry",
+    "deep linear networks",
+    "dropout",
+    "random orthogonal matrices",
+    "hypergraph matching",
+    "cs.LG",
+    "math.PR",
+    "math.CO",
+    "MSC 2020: 68T07",
+    "MSC 2020: 60B20",
+    "MSC 2020: 05C70"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://doi.org/10.5281/zenodo.25734243",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://mathdiscoveries.org/results/cost-of-averaging-jointly-matched-networks",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.1016/0097-3165(89)90074-5",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://proceedings.mlr.press/v267/ito25a.html",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "arXiv:2404.06498",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2310.19103",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2209.04836",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2405.17897",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2110.06296",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2503.06001",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2402.04051",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:1806.09777",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:1905.11887",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:1508.03349",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.1109/TIT.2019.2919720",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1017/S0963548320000280",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1073/pnas.36.7.374",
+      "relation": "references",
+      "scheme": "doi"
+    }
+  ],
+  "notes": "Unrefereed. Generated and checked by AI systems."
+}
